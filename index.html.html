@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGold | Yönetim Sistemi</title>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #09090b;
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gold-border-gradient {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+        .gold-glow {
+            box-shadow: 0 10px 30px -10px rgba(212, 175, 55, 0.18);
+        }
+        /* Özel ince kaydırma çubuğu */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #101014; }
+        ::-webkit-scrollbar-thumb { background: #2d2d39; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+        @media print{aside,header,nav,#toast-box{display:none!important}body,#tab-daily *{background:#fff!important;color:#000!important}}
+    </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-20{bottom:5rem}.left-0{left:0}.right-0{right:0}.right-4{right:1rem}.top-0{top:0}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-auto{margin-left:auto}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-5{margin-top:1.25rem}.block{display:block}.inline{display:inline}.flex{display:flex}.table{display:table}.\!grid{display:grid!important}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-fit{height:-moz-fit-content;height:fit-content}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-2{width:.5rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-64{width:16rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[90px\]{min-width:90px}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-xs{max-width:20rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-obsidian-700\/60>:not([hidden])~:not([hidden]){border-color:rgba(35,35,44,.6)}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-gold-500\/30{border-color:rgba(212,175,55,.3)}.border-gold-500\/40{border-color:rgba(212,175,55,.4)}.border-gold-500\/50{border-color:rgba(212,175,55,.5)}.border-gold-500\/60{border-color:rgba(212,175,55,.6)}.border-obsidian-600{--tw-border-opacity:1;border-color:rgb(50 50 63/var(--tw-border-opacity,1))}.border-obsidian-700{--tw-border-opacity:1;border-color:rgb(35 35 44/var(--tw-border-opacity,1))}.border-obsidian-700\/70{border-color:rgba(35,35,44,.7)}.border-obsidian-700\/80{border-color:rgba(35,35,44,.8)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-transparent{border-color:transparent}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-black\/75{background-color:rgba(0,0,0,.75)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-gold-500{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-gold-500\/10{background-color:rgba(212,175,55,.1)}.bg-gold-500\/15{background-color:rgba(212,175,55,.15)}.bg-obsidian-700{--tw-bg-opacity:1;background-color:rgb(35 35 44/var(--tw-bg-opacity,1))}.bg-obsidian-800{--tw-bg-opacity:1;background-color:rgb(23 23 29/var(--tw-bg-opacity,1))}.bg-obsidian-900{--tw-bg-opacity:1;background-color:rgb(16 16 20/var(--tw-bg-opacity,1))}.bg-obsidian-900\/70{background-color:rgba(16,16,20,.7)}.bg-obsidian-900\/80{background-color:rgba(16,16,20,.8)}.bg-obsidian-900\/95{background-color:rgba(16,16,20,.95)}.bg-obsidian-950\/85{background-color:rgba(9,9,11,.85)}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-gold-300{--tw-gradient-from:#f5d061 var(--tw-gradient-from-position);--tw-gradient-to:rgba(245,208,97,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-gold-400{--tw-gradient-from:#eab938 var(--tw-gradient-from-position);--tw-gradient-to:rgba(234,185,56,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-obsidian-800{--tw-gradient-from:#17171d var(--tw-gradient-from-position);--tw-gradient-to:rgba(23,23,29,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-obsidian-800{--tw-gradient-to:rgba(23,23,29,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#17171d var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-gold-600{--tw-gradient-to:#b38f22 var(--tw-gradient-to-position)}.to-gold-700{--tw-gradient-to:#8a6b14 var(--tw-gradient-to-position)}.to-obsidian-900{--tw-gradient-to:#101014 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pb-20{padding-bottom:5rem}.pt-1{padding-top:.25rem}.pt-3{padding-top:.75rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.align-middle{vertical-align:middle}.font-serif{font-family:Playfair Display,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-gold-200{--tw-text-opacity:1;color:rgb(250 227 156/var(--tw-text-opacity,1))}.text-gold-300{--tw-text-opacity:1;color:rgb(245 208 97/var(--tw-text-opacity,1))}.text-gold-400{--tw-text-opacity:1;color:rgb(234 185 56/var(--tw-text-opacity,1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-obsidian-950{--tw-text-opacity:1;color:rgb(9 9 11/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-dotted{text-decoration-style:dotted}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-rose-500{--tw-ring-opacity:1;--tw-ring-color:rgb(244 63 94/var(--tw-ring-opacity,1))}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-obsidian-600:hover{--tw-border-opacity:1;border-color:rgb(50 50 63/var(--tw-border-opacity,1))}.hover\:bg-emerald-500\/25:hover{background-color:rgba(16,185,129,.25)}.hover\:bg-obsidian-600:hover{--tw-bg-opacity:1;background-color:rgb(50 50 63/var(--tw-bg-opacity,1))}.hover\:bg-obsidian-700:hover{--tw-bg-opacity:1;background-color:rgb(35 35 44/var(--tw-bg-opacity,1))}.hover\:bg-obsidian-700\/30:hover{background-color:rgba(35,35,44,.3)}.hover\:bg-obsidian-800:hover{--tw-bg-opacity:1;background-color:rgb(23 23 29/var(--tw-bg-opacity,1))}.hover\:bg-sky-500\/30:hover{background-color:rgba(14,165,233,.3)}.hover\:text-rose-400:hover{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-gold-500:focus{--tw-border-opacity:1;border-color:rgb(212 175 55/var(--tw-border-opacity,1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:flex{display:flex}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-3{padding-left:.75rem;padding-right:.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-right{text-align:right}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.lg\:bottom-6{bottom:1.5rem}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:pb-0{padding-bottom:0}}@media (min-width:1280px){.xl\:col-span-3{grid-column:span 3/span 3}.xl\:inline{display:inline}.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media print{.print\:hidden{display:none}}</style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+    <!-- ==================== SOL MENÜ (MASAÜSTÜ) ==================== -->
+    <aside class="hidden lg:flex flex-col w-64 bg-obsidian-900 border-r border-obsidian-700/80 shrink-0 min-h-screen sticky top-0">
+        <div class="p-6 border-b border-obsidian-700/80 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-obsidian-950 font-serif font-bold text-xl shadow-lg">A</div>
+            <div>
+                <h1 class="font-serif text-lg font-bold text-gold-300 leading-tight">NGold</h1>
+                <p class="text-[11px] text-gray-400">Yönetim & Terazi</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 p-4 space-y-1.5">
+            <button onclick="switchTab('gold')" data-nav="gold" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                <i data-lucide="coins" class="w-4 h-4"></i>
+                Altın Hesabı
+            </button>
+            <button onclick="switchTab('daily')" data-nav="daily" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="calendar-days" class="w-4 h-4"></i>
+                Günlük Hareketler
+            </button>
+            <button onclick="switchTab('cash')" data-nav="cash" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="banknote" class="w-4 h-4"></i>
+                KASA
+            </button>
+            <button onclick="switchTab('escrow')" data-nav="escrow" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                Emanet
+            </button>
+            <button onclick="switchTab('employees')" data-nav="employees" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="users" class="w-4 h-4"></i>
+                Çalışanlar
+            </button>
+            <button onclick="switchTab('rates')" data-nav="rates" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+                Kur & Çevirici
+            </button>
+            <button onclick="switchTab('bluetooth')" data-nav="bluetooth" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="bluetooth" class="w-4 h-4"></i>
+                Cihazlar (BT)
+            </button>
+<button onclick="ayarlariAc()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                Ayarlar
+            </button>
+        </nav>
+
+        <div class="p-4 border-t border-obsidian-700/80 space-y-2">
+            <div class="p-3 rounded-xl bg-obsidian-800 border border-obsidian-700 text-[11px] text-gray-400">
+                <div class="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
+                    <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                    365 Gün Saklama Aktif
+                </div>
+                <p id="sidebar-backup-info">Son yedek: Henüz alınmadı</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== ANA İÇERİK ALANI ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 lg:pb-0">
+
+        <!-- ÜST ÇUBUK -->
+        <header class="sticky top-0 z-30 bg-obsidian-950/85 backdrop-blur-md border-b border-obsidian-700/80 px-4 sm:px-6 py-3">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="lg:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-obsidian-950 font-serif font-bold text-lg shrink-0">A</div>
+                    <div class="min-w-0">
+                        <h2 id="page-title" class="text-base sm:text-lg font-bold text-white truncate">Altın Hesabı</h2>
+                        <p id="page-subtitle" class="text-[11px] sm:text-xs text-gray-400 truncate hidden sm:block">Müşteri bakiye ve giriş/çıkış hareketleri</p>
+                    </div>
+                </div>
+
+                <!-- Üst Aksiyon Butonları -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Sesli Komut -->
+                    <button id="voice-btn" onclick="toggleVoiceCommand()" title="Türkçe Sesli Komut" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 text-xs font-semibold transition-all active:scale-95">
+                        <i id="voice-icon" data-lucide="mic" class="w-4 h-4"></i>
+                        <span id="voice-btn-text" class="hidden sm:inline">Sesli Komut</span>
+                    </button>
+
+                    <!-- Masaüstü Klasörüne Yedekle -->
+                    <button onclick="saveBackupToDesktopFolder()" title="Masaüstü Klasörüne Yedekle" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-sky-300 text-xs font-medium transition-all active:scale-95">
+                        <i data-lucide="folder-down" class="w-4 h-4"></i>
+                        <span class="hidden xl:inline">Klasöre Yedek</span>
+                    </button>
+
+                    <!-- JSON Yedek İndir -->
+                    <button onclick="exportBackupJSON()" title="JSON Yedek İndir" class="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-gray-200 text-xs font-medium transition-all active:scale-95">
+                        <i data-lucide="database" class="w-4 h-4 text-sky-400"></i>
+                        <span class="hidden xl:inline">Yedek</span>
+                    </button>
+
+                    <!-- JSON Geri Yükle / Kurtar -->
+                    <label title="Yedekten Kurtar (.json)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-emerald-300 text-xs font-medium transition-all active:scale-95 cursor-pointer">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span class="hidden xl:inline">Kurtar</span>
+                        <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden">
+                    </label>
+
+                    <button onclick="ayarlariAc()" title="Ayarlar" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-600 text-gray-200"><i data-lucide="settings" class="w-4 h-4"></i></button>
+<!-- Yeni İşlem -->
+                    <button onclick="openActionModal(currentTab === 'escrow' ? 'escrow' : currentTab === 'cash' ? 'cash' : 'gold')" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-xs sm:text-sm shadow-lg active:scale-95 transition-all">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Yeni</span>
+                    </button>
+                </div>
+            </div>
+        <div class="mt-2 w-full max-w-md ml-auto bg-obsidian-800 border border-gold-500/40 rounded-xl p-2 text-xs">
+<div id="voice-status" role="status" class="text-gold-300 mb-1">Sesli komut için mikrofon düğmesine basın.</div>
+<div class="flex gap-2"><button onclick="komutListesi()" class="px-2 py-1 rounded-lg border border-gold-500/40 text-gold-300">Komutlar</button><input id="voice-text" placeholder="Komutu yazıp Enter'a da basabilirsiniz" onkeydown="if(event.key==='Enter'){handleVoiceCommand(this.value);this.value=''}" class="flex-1 min-w-0 bg-obsidian-900 border border-obsidian-600 rounded-lg px-2 py-1 text-white"><span id="voice-ok" class="hidden"><button onclick="finish(true)" class="px-2 py-1 rounded-lg bg-gold-500 text-obsidian-950 font-bold">Kaydet</button> <button onclick="finish(false)" class="px-2 py-1 rounded-lg border border-obsidian-600">İptal</button></span></div></div>
+        </header>
+
+        <!-- SAYFA İÇERİKLERİ -->
+        <div class="px-4 py-1.5 text-xs text-gold-300 border-b border-obsidian-700 flex flex-wrap gap-2 items-center"><span id="rate-badge">Kur alınıyor…</span><button id="auto-btn" onclick="simulateRateUpdate(true)" class="hidden underline">Otomatik kura dön</button></div>
+ <main class="flex-1 p-4 sm:p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+            <!-- ==================== 1. ALTIN HESABI ==================== -->
+            <section id="tab-gold" class="tab-content space-y-6">
+                <!-- Müşteri Kartları -->
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-widest text-gold-400 flex items-center gap-2">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                            Müşteri Altın Hesapları
+                        </h3>
+                        <span class="text-[11px] text-gray-400 hidden sm:inline">Sesli: "Nehir 25 gram giriş 916 milyem" / "yardım"</span>
+                    </div>
+                    <div class="flex gap-2 mb-3"><button onclick="addCustomer()" class="px-3 py-1.5 rounded-lg bg-gold-500 text-obsidian-950 text-xs font-bold">+ Müşteri ekle</button><button onclick="clearSamples()" class="px-3 py-1.5 rounded-lg border border-obsidian-600 text-xs text-gray-400">Örnek verileri sil</button></div>
+ <div id="customer-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <!-- Seçili Müşteri Özeti -->
+                <div class="bg-gradient-to-br from-obsidian-800 via-obsidian-800 to-obsidian-900 rounded-2xl p-5 sm:p-6 gold-border-gradient gold-glow">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div id="gold-cust-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300 to-gold-700 flex items-center justify-center text-obsidian-950 font-serif text-2xl font-bold shrink-0">N</div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Seçili Müşteri</p>
+                                <h3 id="gold-cust-name" class="text-2xl font-bold text-white">Nehir</h3><button onclick="musteriDuzenle(selectedCustomerId)" class="text-xs font-semibold text-gold-300 hover:underline">İsmi düzenle</button>
+                            </div>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p class="text-xs text-gray-400 uppercase">Net Bakiye (Has)</p>
+                            <p id="gold-cust-balance" class="text-3xl font-bold text-gold-300">0,00 gr</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Altın Hareket Tablosu & Fire Hesaplayıcı -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                    <div class="xl:col-span-3 min-w-0 bg-obsidian-800 rounded-2xl border border-obsidian-700 overflow-hidden">
+                        <div class="p-4 sm:p-5 border-b border-obsidian-700 flex items-center justify-between gap-2">
+                            <h3 class="font-semibold text-white text-sm sm:text-base flex items-center gap-2">
+                                <i data-lucide="list" class="w-4 h-4 text-gold-400"></i>
+                                Altın Hesap Hareketleri
+                            </h3>
+                            <span class="text-[11px] text-gray-400">Giriş (-) / Çıkış (+)</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-obsidian-900/70 text-gray-400 text-[11px] uppercase border-b border-obsidian-700"><th class="p-2 font-medium whitespace-nowrap">Tarih</th><th class="p-2 font-medium whitespace-nowrap">Müşteri</th><th class="p-2 font-medium whitespace-nowrap">Gram</th><th class="p-2 font-medium whitespace-nowrap">İşlem</th><th class="p-2 font-medium whitespace-nowrap">Milyem</th><th class="p-2 font-medium whitespace-nowrap">Ayar</th><th class="p-2 font-medium whitespace-nowrap">Bakiye (Has)</th><th class="p-2 font-medium whitespace-nowrap">Not</th><th class="p-2 font-medium whitespace-nowrap">Has Kuru (₺)</th><th class="p-2 font-medium whitespace-nowrap">Has Gr</th><th class="p-2 font-medium whitespace-nowrap">TL Karşılığı</th><th class="p-2 font-medium whitespace-nowrap">Sil</th></tr>
+                                </thead>
+                                <tbody id="gold-table-body" class="divide-y divide-obsidian-700/60 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Fire Hesaplayıcı -->
+                    <div class="bg-obsidian-800 rounded-2xl border border-obsidian-700 p-5 space-y-4 h-fit">
+                        <h3 class="font-semibold text-gold-300 flex items-center gap-2">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            Fire & Has Hesaplayıcı
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Ham Ağırlık (gr)</label>
+                                <input id="fire-weight" type="number" step="0.01" value="100" oninput="calculateFire()" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Ayar (Milyem)</label>
+                                <select id="fire-karat" onchange="calculateFire()" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-gold-500">
+                                    <option value="0.995">24 Ayar Has (0.995)</option>
+                                    <option value="0.916" selected>22 Ayar (0.916)</option>
+                                    <option value="0.750">18 Ayar (0.750)</option>
+                                    <option value="0.585">14 Ayar (0.585)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">Fire Oranı (%)</label>
+                                <input id="fire-rate" type="number" step="0.1" value="1.5" oninput="calculateFire()" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-gold-500">
+                            </div>
+                            <div class="bg-obsidian-900 rounded-xl p-4 border border-gold-500/30 space-y-1.5">
+                                <div class="flex justify-between text-xs text-gray-400">
+                                    <span>Fire Miktarı:</span>
+                                    <span id="fire-loss-out" class="text-rose-400 font-semibold">0,00 gr</span>
+                                </div>
+                                <div class="flex justify-between text-sm text-white font-bold pt-1 border-t border-obsidian-700">
+                                    <span>Net Has:</span>
+                                    <span id="fire-net-out" class="text-gold-300">0,00 gr</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 2. KASA ==================== -->
+            <section id="tab-cash" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-obsidian-800 rounded-2xl p-5 gold-border-gradient">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Kasa (TL)</p>
+                        <p id="cash-total-tl" class="text-2xl font-bold text-gold-300 mt-1">₺0,00</p>
+                    </div>
+                    <div class="bg-obsidian-800 rounded-2xl p-5 border border-obsidian-700">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Döviz Kasası (USD)</p>
+                        <p id="cash-total-usd" class="text-2xl font-bold text-white mt-1">$0,00</p>
+                    </div>
+                    <div class="bg-obsidian-800 rounded-2xl p-5 border border-obsidian-700">
+                        <p class="text-xs text-gray-400 uppercase tracking-wider">Döviz Kasası (EUR)</p>
+                        <p id="cash-total-eur" class="text-2xl font-bold text-white mt-1">€0,00</p>
+                    </div>
+<div class="bg-obsidian-800 rounded-2xl p-5 border border-gold-500/40"><p class="text-xs text-gray-400 uppercase tracking-wider">Altın Kasası (Has)</p><p id="cash-total-altin" class="text-2xl font-bold text-gold-300 mt-1">0,00 gr</p></div>
+                </div>
+
+                <div class="bg-obsidian-800 rounded-2xl border border-obsidian-700 overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-obsidian-700 flex items-center justify-between">
+                        <h3 class="font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="banknote" class="w-4 h-4 text-gold-400"></i>
+                            Kasa Gelir & Gider Hareketleri
+                        </h3>
+                        <button onclick="openActionModal('cash')" class="text-xs font-semibold text-gold-300 hover:underline">+ Kayıt Ekle</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-obsidian-900/70 text-gray-400 text-[11px] uppercase tracking-wider border-b border-obsidian-700">
+                                    <th class="p-3.5 font-medium">Tarih</th>
+                                    <th class="p-3.5 font-medium">Açıklama</th>
+                                    <th class="p-3.5 font-medium">Kategori</th>
+                                    <th class="p-3.5 font-medium">Hesap</th>
+                                    <th class="p-3.5 font-medium text-right">Tutar</th>
+                                    <th class="p-3.5 font-medium text-center">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cash-table-body" class="divide-y divide-obsidian-700/60 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. EMANET (İKİ AYRI KUTUCUK) ==================== -->
+            <section id="tab-escrow" class="tab-content hidden space-y-6">
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-xs font-semibold uppercase tracking-widest text-gold-400 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            Emanet Müşterileri
+                        </h3>
+                    </div>
+                    <div id="escrow-customer-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+                </div>
+
+                <div class="bg-gradient-to-br from-obsidian-800 via-obsidian-800 to-obsidian-900 rounded-2xl p-5 sm:p-6 gold-border-gradient gold-glow">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div id="escrow-cust-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold-300 to-gold-700 flex items-center justify-center text-obsidian-950 font-serif text-2xl font-bold">N</div>
+                            <div>
+                                <p class="text-xs uppercase tracking-widest text-gold-400 font-semibold">Emanet Özeti</p>
+                                <h3 id="escrow-cust-name" class="text-2xl font-bold text-white">Nehir</h3><button onclick="musteriDuzenle(selectedEscrowCustomerId)" class="text-xs font-semibold text-gold-300 hover:underline">İsmi düzenle</button>
+                            </div>
+                        </div>
+                        <button onclick="openActionModal('escrow')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm active:scale-95">
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            Yeni Emanet Kaydı
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 mt-5 pt-5 border-t border-obsidian-700/70">
+                        <div class="bg-obsidian-900/80 rounded-xl p-4 border border-gold-500/40">
+                            <p class="text-[11px] text-gold-300 uppercase font-semibold">Güncel Emanet Altın</p>
+                            <p id="escrow-final-gold" class="text-lg font-bold text-gold-200 mt-1">0,00 gr</p>
+                        </div>
+                        <div class="bg-obsidian-900/80 rounded-xl p-4 border border-gold-500/40">
+                            <p class="text-[11px] text-gold-300 uppercase font-semibold">Güncel Emanet Para</p>
+                            <p id="escrow-final-cash" class="text-lg font-bold text-gold-200 mt-1">₺0,00</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emanet Hareketleri: Bırakılan & Alınan İKİ AYRI KUTUCUKTA ALT ALTA -->
+                <div class="bg-obsidian-800 rounded-2xl border border-obsidian-700 p-4 sm:p-5 space-y-4">
+                    <h4 id="escrow-table-title" class="font-semibold text-white">Nehir - Emanet Hareketleri</h4>
+                    <div id="escrow-table-body" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. ÇALIŞANLAR ==================== -->
+            <section id="tab-employees" class="tab-content hidden space-y-6">
+                <div class="bg-obsidian-800 rounded-2xl p-5 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-semibold text-white">Atölye Personel & Zimmet Durumu</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">Usta, kalfa ve çırak zimmetli altınları</p>
+                    </div>
+                    <div class="px-4 py-2.5 rounded-xl bg-gold-500/10 border border-gold-500/30 text-sm">
+                        <span class="text-gray-400 mr-2">Toplam Zimmet:</span>
+                        <strong id="stat-assigned-gold" class="text-gold-300">0,00 gr</strong>
+                    </div>
+                </div>
+                <button onclick="editEmployee()" class="px-3 py-1.5 rounded-lg bg-gold-500 text-obsidian-950 text-xs font-bold">+ Çalışan ekle</button>
+ <div id="employees-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            </section>
+
+            <!-- ==================== 5. KUR & ÇEVİRİCİ ==================== -->
+            <section id="tab-rates" class="tab-content hidden space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2 text-xs text-gray-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>Kurlar</span>
+                        <span id="rates-updated-time">• Son güncelleme: -</span>
+                    </div>
+                    <button onclick="simulateRateUpdate(true)" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/40 text-gold-300 text-xs font-semibold">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                        Kurları Yenile
+                    </button>
+                </div>
+
+                <button onclick="editRates()" class="px-4 py-2 rounded-xl border border-gold-500/40 text-gold-300 text-xs">Kuru elle düzenle</button>
+ <div id="rates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+                <div class="bg-obsidian-800 rounded-2xl p-6 gold-border-gradient">
+                    <h3 class="font-semibold text-gold-300 mb-4 flex items-center gap-2">
+                        <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                        Hızlı Altın & Döviz Çevirici
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Miktar</label>
+                            <input type="number" id="conv-amount" value="10" step="0.01" oninput="runConverter()" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1.5">Birim</label>
+                            <select id="conv-type" onchange="runConverter()" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-gold-500">
+                                <option value="has">Has Altın (24K)</option>
+                                <option value="k22">22 Ayar Bilezik</option>
+                                <option value="k18">18 Ayar Altın</option>
+                                <option value="k14">14 Ayar Altın</option>
+                                <option value="ceyrek">Çeyrek Altın</option>
+                                <option value="usd">USD / TRY</option>
+                                <option value="eur">EUR / TRY</option>
+                            </select>
+                        </div>
+                        <div class="bg-obsidian-900 border border-gold-500/30 rounded-xl px-4 py-2.5">
+                            <p class="text-[11px] text-gray-400">Tahmini TL Karşılığı</p>
+                            <p id="conv-result" class="text-lg font-bold text-gold-300">₺0,00</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 6. BLUETOOTH CİHAZLAR & HASSAS TERAZİ ==================== -->
+            <section id="tab-bluetooth" class="tab-content hidden space-y-6">
+                <!-- Cihaz Bağlantı Paneli -->
+                <div class="bg-obsidian-800 rounded-2xl p-5 border border-obsidian-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-semibold text-white flex items-center gap-2">
+                            <i data-lucide="bluetooth" class="w-4 h-4 text-sky-400"></i>
+                            Cihaz Yönetimi
+                        </h3>
+                        <p class="text-xs text-gray-400 mt-0.5">Dijital hassas terazi, barkod okuyucu ve fiş yazıcı: kablolu veya Bluetooth</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="scanBluetoothDevice()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-300 text-xs font-semibold">
+                            <i data-lucide="bluetooth-searching" class="w-4 h-4"></i>
+                            Cihaz Tara & Bağlan
+                        </button>
+                        <button onclick="manualDevice()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-gray-200 text-xs font-semibold"><i data-lucide="cable" class="w-4 h-4"></i>Manuel Kurulum (Kablo)</button>
+<button onclick="addMockBluetoothDevice()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-gray-200 text-xs font-semibold">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Örnek Cihaz Ekle
+                        </button>
+                    </div>
+                </div>
+
+                <div id="bt-devices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+                <!-- Hassas Terazi Canlı Tartım & Otomatik Kayıt -->
+                <div class="bg-obsidian-800 rounded-2xl border border-gold-500/30 p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-semibold text-gold-300 flex items-center gap-2">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                                Hassas Terazi Canlı Tartım & Otomatik Kayıt
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-0.5">Teraziye konulan her mal tarih, saat, ayar, müşteri ve giriş/çıkış bilgisiyle kaydedilir</p>
+                        </div>
+                        <button onclick="connectScale()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                            Teraziyi Bağla
+                        </button>
+                    </div>
+
+                    <!-- Manuel Tartım Giriş Formu -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 bg-obsidian-900/70 p-4 rounded-xl border border-obsidian-700">
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Ağırlık (gr)</label>
+                            <input id="scale-weight-input" type="number" step="0.01" placeholder="0.00" class="w-full bg-obsidian-800 border border-obsidian-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-gold-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Ayar</label>
+                            <select id="scale-karat-input" class="w-full bg-obsidian-800 border border-obsidian-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-gold-500">
+                                <option>24 Ayar (Has)</option>
+                                <option selected>22 Ayar</option>
+                                <option>18 Ayar</option>
+                                <option>14 Ayar</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Müşteri</label>
+                            <select id="scale-customer-input" class="w-full bg-obsidian-800 border border-obsidian-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-gold-500">
+                                <option value="Nehir">Nehir</option>
+                                <option value="Ahmet">Ahmet</option>
+                                <option value="Zeynep">Zeynep</option>
+                                <option value="Mehmet">Mehmet</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Yön</label>
+                            <select id="scale-direction-input" class="w-full bg-obsidian-800 border border-obsidian-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-gold-500">
+                                <option value="Giriş">Giriş (-)</option>
+                                <option value="Çıkış">Çıkış (+)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Not</label>
+                            <input id="scale-note-input" type="text" placeholder="Tartım notu" class="w-full bg-obsidian-800 border border-obsidian-600 rounded-lg px-3 py-2 text-sm text-white outline-none focus:border-gold-500">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="recordScaleLogFromForm()" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-xs sm:text-sm active:scale-95">
+                                Tartımı Kaydet
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tartım Geçmişi Tablosu -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-obsidian-900/70 text-gray-400 text-[11px] uppercase tracking-wider border-b border-obsidian-700">
+                                    <th class="p-3 font-medium">Tarih / Saat</th>
+                                    <th class="p-3 font-medium">Ayar</th>
+                                    <th class="p-3 font-medium">Not</th>
+                                    <th class="p-3 font-medium text-right">Ağırlık</th>
+                                    <th class="p-3 font-medium">Müşteri</th>
+                                    <th class="p-3 font-medium">Giriş / Çıkış</th>
+                                    <th class="p-3 font-medium text-center">Sil</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scale-logs-body" class="divide-y divide-obsidian-700/60 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        <section id="tab-daily" class="tab-content hidden space-y-4">
+<div class="flex flex-wrap gap-2 items-center print:hidden"><button onclick="gunKaydir(-1)" class="px-3 py-2 rounded-xl border border-gold-500/40 text-gold-300 text-xs">‹ Önceki gün</button><input id="daily-date" type="date" onchange="renderDaily()" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3 py-2 text-sm text-white"><button onclick="gunKaydir(1)" class="px-3 py-2 rounded-xl border border-gold-500/40 text-gold-300 text-xs">Sonraki gün ›</button><button onclick="document.getElementById('daily-date').value=localDay();renderDaily()" class="px-3 py-2 rounded-xl border border-gold-500/40 text-gold-300 text-xs">Bugün</button><button onclick="window.print()" class="px-3 py-2 rounded-xl border border-gold-500/40 text-gold-300 text-xs">Yazdır / PDF</button></div>
+<div id="daily-body" class="space-y-4"></div></section>
+        </main>
+    </div>
+
+    <!-- ==================== MOBİL ALT MENÜ ==================== -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-t border-obsidian-700 px-2 py-1.5 grid gap-1" style="grid-template-columns:repeat(8,minmax(0,1fr))">
+        <button onclick="switchTab('gold')" data-nav="gold" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gold-300">
+            <i data-lucide="coins" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Altın</span>
+        </button>
+        <button onclick="switchTab('daily')" data-nav="daily" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="calendar-days" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Günlük</span>
+        </button>
+        <button onclick="switchTab('cash')" data-nav="cash" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="banknote" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">KASA</span>
+        </button>
+        <button onclick="switchTab('escrow')" data-nav="escrow" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Emanet</span>
+        </button>
+        <button onclick="switchTab('employees')" data-nav="employees" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Ekip</span>
+        </button>
+        <button onclick="switchTab('rates')" data-nav="rates" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Kur</span>
+        </button>
+        <button onclick="switchTab('bluetooth')" data-nav="bluetooth" class="mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="bluetooth" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">BT</span>
+        </button>
+<button onclick="ayarlariAc()" class="flex flex-col items-center py-1.5 rounded-lg text-gray-400">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span class="text-[10px] mt-0.5">Ayarlar</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL (YENİ İŞLEM / EMANET) ==================== -->
+    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-obsidian-800 border border-gold-500/40 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="p-4 border-b border-obsidian-700 flex items-center justify-between">
+                <h3 id="modal-title" class="font-semibold text-gold-300">Yeni İşlem Ekle</h3>
+                <button onclick="closeActionModal()" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modal-body" class="p-5 space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST BİLDİRİMİ ==================== -->
+    <div id="toast-box" class="fixed bottom-20 lg:bottom-6 right-4 z-50 hidden max-w-xs bg-obsidian-800 border border-gold-500/50 text-gold-200 px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+        <span id="toast-text">Bildirim</span>
+    </div>
+
+    <script>
+        // ==================== VERİ YAPISI & BAŞLANGIÇ VERİLERİ ====================
+        const STORAGE_KEY = 'altin_atolye_state_v2';
+        const BACKUP_META_KEY = 'altin_atolye_backup_meta_v2';
+        const RETENTION_DAYS = 365;
+
+        let ratesAt = '';
+ let currentTab = 'gold';
+        let selectedCustomerId = 'nehir';
+        let selectedEscrowCustomerId = 'nehir';
+
+        let customersData = [
+            { id: 'nehir', name: 'Nehir', phone: '0532 100 20 30' },
+            { id: 'ahmet', name: 'Ahmet', phone: '0533 210 30 40' },
+            { id: 'zeynep', name: 'Zeynep', phone: '0544 320 40 50' },
+            { id: 'mehmet', name: 'Mehmet', phone: '0555 430 50 60' }
+        ];
+
+        let goldTransactions = [
+            { id: 'g-1', date: '2026-12-20', customerId: 'nehir', direction: 'Çıkış', note: '22 Ayar Bilezik teslimi', amount: 120.50 },
+            { id: 'g-2', date: '2026-12-22', customerId: 'nehir', direction: 'Giriş', note: 'Has altın ödeme', amount: 45.00 },
+            { id: 'g-3', date: '2026-12-21', customerId: 'ahmet', direction: 'Çıkış', note: 'Atölye sipariş çıkışı', amount: 210.00 },
+            { id: 'g-4', date: '2026-12-23', customerId: 'zeynep', direction: 'Giriş', note: 'Hurda altın iadesi', amount: 32.75 },
+            { id: 'g-5', date: '2026-12-23', customerId: 'mehmet', direction: 'Çıkış', note: 'Külçe altın satışı', amount: 150.00 }
+        ];
+
+        let cashTransactions = [
+            { id: 'c-1', date: '2026-12-21', desc: 'Bilezik işçilik tahsilatı', category: 'Gelir', account: 'TL', amount: 85000 },
+            { id: 'c-2', date: '2026-12-22', desc: 'Atölye kira & elektrik', category: 'Gider', account: 'TL', amount: -24500 },
+            { id: 'c-3', date: '2026-12-23', desc: 'Müşteri kapora tahsilatı', category: 'Gelir', account: 'TL', amount: 42000 }
+        ];
+
+        let escrowData = [
+            { id: 'e-1', customerId: 'nehir', leftDate: '2026-12-02', leftGold: 120.00, leftCash: 50000, takenDate: '2026-12-10', takenGold: 40.00, takenCash: 10000, note: 'İlk emanet teslimi' },
+            { id: 'e-2', customerId: 'nehir', leftDate: '2026-12-15', leftGold: 85.50, leftCash: 25000, takenDate: '', takenGold: 0, takenCash: 0, note: 'Kasa emaneti' },
+            { id: 'e-3', customerId: 'ahmet', leftDate: '2026-12-05', leftGold: 200.00, leftCash: 0, takenDate: '2026-12-18', takenGold: 75.00, takenCash: 0, note: 'Bilezik emaneti' },
+            { id: 'e-4', customerId: 'zeynep', leftDate: '2026-12-08', leftGold: 64.25, leftCash: 30000, takenDate: '2026-12-20', takenGold: 14.25, takenCash: 15000, note: 'Kısmi teslim' },
+            { id: 'e-5', customerId: 'mehmet', leftDate: '2026-12-11', leftGold: 150.00, leftCash: 75000, takenDate: '', takenGold: 0, takenCash: 0, note: 'Yıl sonu emaneti' }
+        ];
+
+        let employees = [
+            { id: 'emp-1', name: 'Ahmet Usta', role: 'Baş Usta', assignedGold: 85.40, status: 'Aktif' },
+            { id: 'emp-2', name: 'Burak Yılmaz', role: 'Kalfa', assignedGold: 32.00, status: 'Aktif' },
+            { id: 'emp-3', name: 'Emre Kaya', role: 'Çırak', assignedGold: 10.50, status: 'İzinli' }
+        ];
+
+        let ratesData = {
+            has: { label: 'Has Altın (24K)', price: 3120.50, change: 0.45 },
+            k22: { label: '22 Ayar Bilezik', price: 2860.00, change: 0.32 },
+            k18: { label: '18 Ayar Altın', price: 2340.00, change: -0.12 },
+            k14: { label: '14 Ayar Altın', price: 1825.00, change: 0.18 },
+            ceyrek: { label: 'Çeyrek Altın', price: 5140.00, change: 0.55 },
+            usd: { label: 'USD / TRY', price: 35.42, change: 0.08 },
+            eur: { label: 'EUR / TRY', price: 38.15, change: -0.05 }
+        };
+
+        let bluetoothDevices = [
+            { id: 'bt-1', name: 'Mettler Hassas Terazi (0.01g)', type: 'Terazi', status: 'Bağlı' },
+            { id: 'bt-2', name: 'Zebra Fiş Yazıcı', type: 'Yazıcı', status: 'Bağlı Değil' }
+        ];
+
+        let scaleLogs = [
+            { id: 'sc-1', datetime: '23.12.2026 14:22:10', karat: '22 Ayar', note: 'Otomatik tartım', customer: 'Nehir', direction: 'Giriş', weight: 48.35 },
+            { id: 'sc-2', datetime: '23.12.2026 15:05:41', karat: '24 Ayar (Has)', note: 'Otomatik tartım', customer: 'Ahmet', direction: 'Çıkış', weight: 120.00 }
+        ];
+
+        // ==================== YARDIMCI FONKSİYONLAR ====================
+        function fmtNum(n) {
+            return Number(n || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function fmtTL(n) {
+            return '₺' + fmtNum(n);
+        }
+
+        function formatDateTR(iso) {
+            if (!iso) return '-';
+            const p = iso.split('-');
+            return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+        }
+
+        function nowDateTimeTR() {
+            const d = new Date();
+            return d.toLocaleDateString('tr-TR') + ' ' + d.toLocaleTimeString('tr-TR');
+        }
+
+        function localDay(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);}
+ function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => box.classList.add('hidden'), 3800);
+        }
+
+        // ==================== 365 GÜNLÜK SAKLAMA & YEDEKLEME ====================
+        function ensureRetentionMetadata() {
+            try {
+                const raw = localStorage.getItem(BACKUP_META_KEY);
+                const now = Date.now();
+                if (!raw) {
+                    localStorage.setItem(BACKUP_META_KEY, JSON.stringify({
+                        createdAt: now,
+                        retentionDays: RETENTION_DAYS,
+                        expiresAt: now + RETENTION_DAYS * 24 * 60 * 60 * 1000,
+                        lastBackupAt: null
+                    }));
+                }
+                const meta = JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}');
+                const infoEl = document.getElementById('sidebar-backup-info');
+                if (infoEl) {
+                    infoEl.textContent = meta.lastBackupAt
+                        ? 'Son yedek: ' + new Date(meta.lastBackupAt).toLocaleString('tr-TR')
+                        : 'Son yedek: Henüz alınmadı';
+                }
+            } catch (_) {}
+        }
+
+function collectState(){return {customersData,goldTransactions,cashTransactions,escrowData,employees,bluetoothDevices,scaleLogs,ratesData,ratesAt};}
+const SAFE={'<':'‹','>':'›','"':'”',"'":'’','`':'’','\\':'/'};
+function clean(o){for(const k in o){if(typeof o[k]==='string')o[k]=o[k].replace(/[<>"'`\\]/g,c=>SAFE[c]);else if(o[k]&&typeof o[k]==='object')clean(o[k]);}return o;}
+function validState(d){const keys=Object.keys(collectState()).filter(k=>k!=='ratesData'&&k!=='ratesAt');const has=d&&typeof d==='object'?keys.filter(k=>k in d):[];return has.length>0&&has.every(k=>Array.isArray(d[k])&&d[k].every(x=>x&&typeof x==='object'));}
+function saveStateToStorage(){try{if(lastFetch||manualRates)goldTransactions.forEach(t=>{if(!t.rate&&Date.now()-Number(String(t.id).slice(2))<60000)t.rate=ratesData.has.price;});clean(collectState());localStorage.setItem(STORAGE_KEY,JSON.stringify(collectState()));ensureRetentionMetadata();otoYedekPlanla();}catch(_){showToast('UYARI: Kayıt yapılamadı. Hemen yedek alın.');}}
+
+
+function loadStateFromStorage(){const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;try{const d=clean(JSON.parse(raw));
+if(d.customersData)customersData=d.customersData;if(d.goldTransactions)goldTransactions=d.goldTransactions;if(d.cashTransactions)cashTransactions=d.cashTransactions;if(d.escrowData)escrowData=d.escrowData;if(d.employees)employees=d.employees;if(d.bluetoothDevices)bluetoothDevices=d.bluetoothDevices;if(d.scaleLogs)scaleLogs=d.scaleLogs;if(d.ratesData&&d.ratesData.has)ratesData=d.ratesData;ratesAt=d.ratesAt||'';
+if(!customersData.some(c=>c.id===selectedCustomerId))selectedCustomerId=selectedEscrowCustomerId=customersData[0]?.id||'';}catch(_){localStorage.setItem(STORAGE_KEY+'_bozuk_'+Date.now(),raw);showToast('Kayıtlı veri okunamadı. Kopyası saklandı, yedeği geri yükleyin.');}}
+
+
+        function buildRecoveryEnvelope() {
+            saveStateToStorage();
+            const parsedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+            const now = new Date();
+            const expiresAt = new Date(now.getTime() + RETENTION_DAYS * 24 * 60 * 60 * 1000);
+            return {
+                app: 'AltinAtolye',
+                version: 2,
+                exportedAt: now.toISOString(),
+                retentionDays: RETENTION_DAYS,
+                expiresAt: expiresAt.toISOString(),
+                data: parsedState
+            };
+        }
+
+        // ==================== OTOMATİK YEDEKLEME ====================
+let otoKlasor=null, otoZaman=0, otoIzinSoruldu=false, otoCalisiyor=false;
+function veriIzi(){const d={...collectState()};delete d.ratesData;delete d.ratesAt;delete d.bluetoothDevices;
+  let h=0;for(const c of JSON.stringify(d))h=(h*31+c.charCodeAt(0))|0;return String(h);}
+function klasorDB(mod,islem){return new Promise((ok,hata)=>{const a=indexedDB.open('altin_atolye_oto',1);
+  a.onupgradeneeded=()=>a.result.createObjectStore('k');a.onerror=()=>hata(a.error);
+  a.onsuccess=()=>{const t=a.result.transaction('k',mod),r=islem(t.objectStore('k'));
+    t.oncomplete=()=>{a.result.close();ok(r.result);};t.onerror=()=>hata(t.error);};});}
+async function klasorSakla(k){otoKlasor=k;try{await klasorDB('readwrite',s=>s.put(k,'klasor'));}catch(_){}}
+function otoYedekPlanla(){clearTimeout(otoZaman);otoZaman=setTimeout(otoYedekle,2000);}
+const OTO_ARALIK=15*60*1000;
+async function otoYedekle(){
+  if(otoCalisiyor)return;
+  otoCalisiyor=true;
+  try{
+    const iz=veriIzi(),degisti=iz!==localStorage.getItem('oto_yedek_iz');
+    const suresiDoldu=Date.now()-Number(localStorage.getItem('oto_yedek_zaman')||0)>=OTO_ARALIK;
+    if(!degisti&&!suresiDoldu)return;
+    if(otoKlasor&&await otoKlasor.queryPermission({mode:'readwrite'})==='granted'){
+      try{const env=buildRecoveryEnvelope();
+        const w=await (await otoKlasor.getFileHandle(`altin-atolye-yedek-${localDay()}.json`,{create:true})).createWritable();
+        await w.write(JSON.stringify(env,null,2));await w.close();
+        otoIsaretle();updateLastBackupTime(env.exportedAt);return;}catch(_){}
+    }
+    // Klasör yoksa: 15 dakikada bir, veri değiştiyse indir
+    if(suresiDoldu&&degisti)exportBackupJSON();
+  }catch(_){showToast('Otomatik yedek alınamadı.');}
+  finally{otoCalisiyor=false;}
+}
+function otoIsaretle(){localStorage.setItem('oto_yedek_iz',veriIzi());localStorage.setItem('oto_yedek_zaman',Date.now());}
+setInterval(otoYedekle,60000);
+// Tarayıcı klasör iznini yalnızca bir dokunuşla yeniler
+document.addEventListener('click',async e=>{
+  if(!otoKlasor||otoIzinSoruldu||e.target.closest('[onclick*="saveBackupToDesktopFolder"]'))return;otoIzinSoruldu=true;
+  try{if(await otoKlasor.requestPermission({mode:'readwrite'})==='granted')otoYedekPlanla();}catch(_){}
+},true);
+klasorDB('readonly',s=>s.get('klasor')).then(k=>{otoKlasor=k||null;}).catch(()=>{});
+
+function updateLastBackupTime(iso) {
+            try {
+                const meta = JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}');
+                meta.lastBackupAt = iso;
+                localStorage.setItem(BACKUP_META_KEY, JSON.stringify(meta));
+                ensureRetentionMetadata();
+            } catch (_) {}
+        }
+
+        async function saveBackupToDesktopFolder() {
+  otoCalisiyor=true;
+  try{await klasoreYedekle();}finally{otoCalisiyor=false;}
+}
+async function klasoreYedekle() {
+            const envelope = buildRecoveryEnvelope();
+            const jsonText = JSON.stringify(envelope, null, 2);
+            const fileName = `altin-atolye-yedek-${localDay()}.json`;
+
+            try {
+                if (window.showDirectoryPicker) {
+                    const dirHandle = await window.showDirectoryPicker({
+                        id: 'altin-atolye-desktop-backups',
+                        mode: 'readwrite',
+                        startIn: 'desktop'
+                    });
+                    const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(jsonText);
+                    await writable.close();
+await klasorSakla(dirHandle);
+otoIsaretle();
+                    updateLastBackupTime(envelope.exportedAt);
+                    showToast(`Yedek seçilen klasöre kaydedildi: ${fileName}`);
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    showToast('Klasör seçimi iptal edildi.');
+                    return;
+                }
+            }
+
+            exportBackupJSON();
+        }
+
+        function exportBackupJSON() {
+            try {
+                const envelope = buildRecoveryEnvelope();
+                const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: 'application/json;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `altin-atolye-yedek-${localDay()}-${new Date().toTimeString().slice(0,5).replace(':','')}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                updateLastBackupTime(envelope.exportedAt);
+                otoIsaretle();
+showToast('Yedek (.json) indirildi.');
+            } catch (_) {
+                showToast('Yedek oluşturulamadı.');
+            }
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const candidate = parsed && parsed.data ? parsed.data : parsed;
+                    if (!validState(candidate)) throw new Error('Geçersiz yedek');
+                    const current = localStorage.getItem(STORAGE_KEY);
+                    if (current) localStorage.setItem(`${STORAGE_KEY}_pre_recovery`, current);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...collectState(), ...candidate }));
+                    loadStateFromStorage();
+                    renderAll();
+                    showToast('Yedek başarıyla kurtarıldı.');
+                } catch (_) {
+                    showToast('Geçersiz yedek dosyası.');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // ==================== SEKME YÖNETİMİ ====================
+        const TAB_TITLES = {
+            daily: ['Günlük Hareketler', 'Seçilen günün tüm giriş ve çıkış dökümü'],
+            gold: ['Altın Hesabı', 'Müşteri bakiye ve giriş/çıkış hareketleri'],
+            cash: ['KASA', 'TL, USD ve EUR kasa gelir/gider kayıtları'],
+            escrow: ['Emanet', 'Bırakılan ve alınan emanetler (iki ayrı kutucukta)'],
+            employees: ['Çalışanlar', 'Personel ve zimmetli altın durumu'],
+            rates: ['Kur & Çevirici', 'Güncel kurlar ve hesaplayıcı'],
+            bluetooth: ['Cihazlar (BT)', 'Bluetooth terazi bağlantısı ve otomatik tartım kayıtları']
+        };
+
+        function switchTab(tab) {
+            const target = document.getElementById(`tab-${tab}`);
+            if (!target) return;
+            currentTab = tab;
+            if (tab === 'daily') renderDaily();
+
+            document.querySelectorAll('.tab-content').forEach(s => s.classList.add('hidden'));
+            target.classList.remove('hidden');
+
+            const [title, sub] = TAB_TITLES[tab] || ['NGold', ''];
+            const tEl = document.getElementById('page-title');
+            const sEl = document.getElementById('page-subtitle');
+            if (tEl) tEl.textContent = title;
+            if (sEl) sEl.textContent = sub;
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === tab;
+                btn.className = active
+                    ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all bg-gold-500/15 text-gold-300 border border-gold-500/30'
+                    : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-gray-400 hover:bg-obsidian-800 hover:text-white border border-transparent';
+            });
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                const active = btn.dataset.nav === tab;
+                btn.className = active
+                    ? 'mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gold-300'
+                    : 'mob-nav-btn flex flex-col items-center py-1.5 rounded-lg text-gray-400';
+            });
+        }
+
+        // ==================== RENDER FONKSİYONLARI ====================
+        function getCustomerBalance(cid) {
+            return goldTransactions
+                .filter(t => t.customerId === cid)
+                .reduce((acc, t) => acc + (t.direction === 'Çıkış' ? Number(t.amount) : -Number(t.amount)), 0);
+        }
+
+        function renderGoldSection() {
+            const grid = document.getElementById('customer-grid');
+            if (grid) {
+                grid.innerHTML = customersData.map(c => {
+                    const bal = getCustomerBalance(c.id);
+                    const active = c.id === selectedCustomerId;
+                    return `
+                        <button onclick="selectedCustomerId='${c.id}'; renderGoldSection();" class="text-left p-4 rounded-2xl border transition-all ${active ? 'bg-gold-500/15 border-gold-500/60 shadow-lg' : 'bg-obsidian-800 border-obsidian-700 hover:border-obsidian-600'}">
+                            <p class="font-bold text-white">${c.name}</p>
+                            <p class="text-sm font-semibold mt-1 ${bal >= 0 ? 'text-gold-300' : 'text-rose-400'}">${fmtNum(bal)} gr</p>
+ <p class="text-[11px] text-gray-400">${tlKur(bal)}</p>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const cust = customersData.find(c => c.id === selectedCustomerId) || customersData[0] || { id: '', name: '—' };
+            if (cust) {
+                document.getElementById('gold-cust-avatar').textContent = cust.name[0].toUpperCase();
+                document.getElementById('gold-cust-name').textContent = cust.name;
+                document.getElementById('gold-cust-balance').textContent = `${fmtNum(getCustomerBalance(cust.id))} gr ≈ ${tlKur(getCustomerBalance(cust.id))}`;
+            }
+
+            const tbody = document.getElementById('gold-table-body');
+            if (tbody) tbody.innerHTML = altinSatirlari();
+            if (window.lucide) lucide.createIcons();
+        }
+
+const AYAR_MIL={'Has':1000,'24':995,'22':916,'18':750,'14':585};
+const yaz=(n,h=3)=>String(Math.round(Number(n)*10**h)/10**h).replace('.',',');
+function satirBilgi(t){const m=String(t.note||'').match(/\(([\d.]+) gr(?:am)? × ([\d.]+)\)/);
+ const milyem=t.milyem||(m?Math.round(m[2]*1000):1000),gram=t.gram??(m?Number(m[1]):Number(t.amount));return {gram,milyem,kur:t.rate||ratesData.has.price};}
+const sira=(a,b)=>String(a.date).localeCompare(String(b.date))||(+a.id.slice(2)||0)-(+b.id.slice(2)||0);
+const isaretli=t=>(t.direction==='Çıkış'?1:-1)*Number(t.amount);
+function satirDuzenle(id,alan,deger){const t=goldTransactions.find(x=>x.id===id);if(!t)return;
+ const b=satirBilgi(t),v=num(deger),hata=m=>{showToast(m);renderGoldSection();};
+ let {gram,milyem,kur}=b,has=Number(t.amount),yon=t.direction;
+ if(alan==='date'){if(!deger)return hata('Geçerli bir tarih seçin.');t.date=deger;}
+ else if(alan==='customerId'){t.customerId=deger;selectedCustomerId=deger;}
+ else if(alan==='direction')yon=deger;
+ else if(alan==='note')t.note=deger;
+ else if(alan==='bakiye'){if(!Number.isFinite(v))return hata('Geçerli bir bakiye girin.');
+  const once=goldTransactions.filter(x=>x.customerId===t.customerId&&sira(x,t)<0).reduce((a,x)=>a+isaretli(x),0),fark=v-once;
+  yon=fark<0?'Giriş':'Çıkış';has=Math.abs(fark);gram=has*1000/milyem;}
+ else{if(!(v>0))return hata('Sıfırdan büyük bir sayı girin.');
+  if(alan==='ayar'||alan==='milyem'){if(v>1000)return hata('Milyem en fazla 1000 olabilir.');milyem=v;has=gram*milyem/1000;}
+  else if(alan==='gram'){gram=v;has=gram*milyem/1000;}
+  else if(alan==='kur')kur=v;
+  else{has=alan==='tl'?v/kur:v;gram=has*1000/milyem;}}
+ const r=n=>Math.round(n*1000)/1000;
+ Object.assign(t,{gram:r(gram),milyem,rate:kur,amount:r(has),direction:yon,note:String(t.note||'').replace(/ ?\([\d.]+ gr(?:am)? × [\d.]+\)/,'')});
+ saveStateToStorage();
+ setTimeout(()=>{const f=document.activeElement?.id;renderAll();if(f)document.getElementById(f)?.focus();},0);}
+function altinSatirlari(){
+ const rows=goldTransactions.filter(t=>t.customerId===selectedCustomerId).sort(sira);let bak=0;
+ if(!rows.length)return `<tr><td colspan="12" class="p-6 text-center text-gray-500">Bu müşteriye ait hareket yok.</td></tr>`;
+ return rows.map(t=>{bak+=isaretli(t);const b=satirBilgi(t);
+  const kutu=(alan,val,w,tip='text')=>`<td class="p-1.5"><input id="e-${t.id}-${alan}" type="${tip}" ${tip==='text'&&alan!=='note'?'inputmode="decimal"':''} value="${val}" onchange="satirDuzenle('${t.id}','${alan}',this.value)" style="width:${w}px" class="bg-obsidian-900 border border-obsidian-600 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-gold-500"></td>`;
+  const sec=(alan,list,cur)=>`<td class="p-1.5"><select id="e-${t.id}-${alan}" onchange="satirDuzenle('${t.id}','${alan}',this.value)" class="bg-obsidian-900 border border-obsidian-600 rounded-lg px-1 py-1 text-xs text-white">${list.map(([v,l])=>`<option value="${v}" ${String(v)===String(cur)?'selected':''}>${l}</option>`).join('')}</select></td>`;
+  const ayarlar=Object.entries(AYAR_MIL).map(([a,m])=>[m,a==='Has'?'Has':a+' ayar']);
+  if(!Object.values(AYAR_MIL).includes(b.milyem))ayarlar.push([b.milyem,'Özel']);
+  return `<tr class="hover:bg-obsidian-700/30">${kutu('date',t.date,130,'date')}${sec('customerId',customersData.map(c=>[c.id,c.name]),t.customerId)}${kutu('gram',yaz(b.gram),80)}${sec('direction',[['Giriş','Giriş (-)'],['Çıkış','Çıkış (+)']],t.direction)}${kutu('milyem',b.milyem,60)}${sec('ayar',ayarlar,b.milyem)}${kutu('bakiye',yaz(bak),90)}${kutu('note',t.note||'',160)}${kutu('kur',yaz(b.kur,2),90)}${kutu('has',yaz(t.amount),80)}${kutu('tl',yaz(t.amount*b.kur,2),110)}<td class="p-1.5 text-center"><button onclick="deleteGoldTx('${t.id}')" title="Sil" class="text-gray-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td></tr>`;}).reverse().join('');}
+
+        function deleteGoldTx(id) {
+ if (!confirm('Bu kayıt silinsin mi?')) return;
+            goldTransactions = goldTransactions.filter(t => t.id !== id);
+            saveStateToStorage();
+            renderGoldSection();
+            showToast('Altın hareketi silindi.');
+        }
+
+        function calculateFire() {
+            const w = parseFloat(document.getElementById('fire-weight')?.value) || 0;
+            const k = parseFloat(document.getElementById('fire-karat')?.value) || 0;
+            const r = parseFloat(document.getElementById('fire-rate')?.value) || 0;
+            const loss = w * (r / 100);
+            const netHas = (w - loss) * k;
+            const lEl = document.getElementById('fire-loss-out');
+            const nEl = document.getElementById('fire-net-out');
+            if (lEl) lEl.textContent = `${fmtNum(loss)} gr`;
+            if (nEl) nEl.textContent = `${fmtNum(netHas)} gr`;
+        }
+
+        function renderCashTable() {
+            const sum = a => cashTransactions.filter(t => t.account === a).reduce((x, t) => x + Number(t.amount), 0);
+ for (const [a, sign] of [['usd', '$'], ['eur', '€']]) document.getElementById('cash-total-' + a).textContent = sign + fmtNum(sum(a.toUpperCase()));
+ document.getElementById('cash-total-altin').textContent = fmtNum(sum('ALTIN')) + ' gr';
+const totalTL = cashTransactions.filter(t => t.account === 'TL').reduce((acc, t) => acc + Number(t.amount), 0);
+            const tlEl = document.getElementById('cash-total-tl');
+            if (tlEl) tlEl.textContent = fmtTL(totalTL);
+ const tum = cashTransactions.reduce((a, t) => a + Number(t.amount) * (t.account === 'USD' ? ratesData.usd.price : t.account === 'EUR' ? ratesData.eur.price : t.account === 'ALTIN' ? ratesData.has.price : 1), 0);
+ if (tlEl) tlEl.insertAdjacentHTML('beforeend', `<span class="block text-xs font-normal text-gray-400">Tüm kasalar ≈ ${fmtTL(tum)}</span>`);
+
+            const tbody = document.getElementById('cash-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = cashTransactions.map(t => {
+const renk = t.amount >= 0 ? 'text-emerald-400' : 'text-rose-400';
+const k = (alan, val, tip='text', ek='') => `<td class="p-1.5"><input id="k-${t.id}-${alan}" type="${tip}" value="${val}" onchange="kasaDuzenle('${t.id}','${alan}',this.value)" class="${KUTU} ${ek}"></td>`;
+return `<tr class="hover:bg-obsidian-700/30">${k('date',t.date,'date')}${k('desc',t.desc)}${k('category',t.category)}
+<td class="p-1.5"><select id="k-${t.id}-account" onchange="kasaDuzenle('${t.id}','account',this.value)" class="${KUTU}">${['TL','USD','EUR','ALTIN'].map(h=>`<option ${h===t.account?'selected':''}>${h}</option>`).join('')}</select></td>
+${k('amount',yaz(t.amount,t.account==='ALTIN'?3:2),'text','text-right font-bold '+renk)}
+<td class="p-3.5 text-center"><button onclick="deleteCashTx('${t.id}')" title="Sil" class="text-gray-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td></tr>`;
+}).join('');
+if (window.lucide) lucide.createIcons();
+}
+
+const KUTU='w-full min-w-[90px] bg-obsidian-900 border border-obsidian-600 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-gold-500';
+function yenidenCiz(){saveStateToStorage();setTimeout(()=>{const f=document.activeElement?.id;renderAll();if(f)document.getElementById(f)?.focus();},0);}
+function kasaDuzenle(id,alan,deger){const t=cashTransactions.find(x=>x.id===id);if(!t)return;
+if(alan==='amount'){const ham=String(deger).trim(),v=(ham.startsWith('-')?-1:1)*num(ham.replace(/^-/,''));if(!Number.isFinite(v)||v===0){showToast('Geçerli bir tutar girin (gider için eksi).');return renderCashTable();}
+t.amount=v;if(/^(gelir|gider)$/i.test(t.category))t.category=v<0?'Gider':'Gelir';}
+else{if(alan==='date'&&!deger){showToast('Geçerli bir tarih seçin.');return renderCashTable();}
+t[alan]=deger;if(alan==='category'&&/^(gelir|gider)$/i.test(deger))t.amount=(/gider/i.test(deger)?-1:1)*Math.abs(t.amount);}
+yenidenCiz();}
+
+function deleteCashTx(id) {
+ if (!confirm('Bu kayıt silinsin mi?')) return;
+            cashTransactions = cashTransactions.filter(t => t.id !== id);
+            saveStateToStorage();
+            renderCashTable();
+            showToast('Kasa kaydı silindi.');
+        }
+
+        // ==================== EMANET: İKİ AYRI KUTUCUKTA ALT ALTA ====================
+        function renderEscrowSection() {
+            const grid = document.getElementById('escrow-customer-grid');
+            if (grid) {
+                grid.innerHTML = customersData.map(c => {
+                    const active = c.id === selectedEscrowCustomerId;
+                    const items = escrowData.filter(e => e.customerId === c.id);
+                    const netGold = items.reduce((a, e) => a + (Number(e.leftGold) - Number(e.takenGold)), 0);
+                    return `
+                        <button onclick="selectedEscrowCustomerId='${c.id}'; renderEscrowSection();" class="text-left p-4 rounded-2xl border transition-all ${active ? 'bg-gold-500/15 border-gold-500/60' : 'bg-obsidian-800 border-obsidian-700 hover:border-obsidian-600'}">
+                            <p class="font-bold text-white">${c.name}</p>
+                            <p class="text-xs text-gold-300 mt-1">${fmtNum(netGold)} gr emanet</p>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const cust = customersData.find(c => c.id === selectedEscrowCustomerId) || customersData[0] || { id: '', name: '—' };
+            const items = escrowData.filter(e => e.customerId === selectedEscrowCustomerId);
+            const inGold = items.reduce((a, e) => a + Number(e.leftGold), 0);
+            const inCash = items.reduce((a, e) => a + Number(e.leftCash), 0);
+            const outGold = items.reduce((a, e) => a + Number(e.takenGold), 0);
+            const outCash = items.reduce((a, e) => a + Number(e.takenCash), 0);
+
+            document.getElementById('escrow-cust-avatar').textContent = cust.name[0].toUpperCase();
+            document.getElementById('escrow-cust-name').textContent = cust.name;
+            document.getElementById('escrow-table-title').textContent = `${cust.name} - Emanet Hareketleri`;
+                                    document.getElementById('escrow-final-gold').textContent = `${fmtNum(inGold - outGold)} gr ≈ ${tlKur(inGold - outGold)}`;
+            document.getElementById('escrow-final-cash').textContent = fmtTL(inCash - outCash);
+
+            const body = document.getElementById('escrow-table-body');
+            if (!body) return;
+            const bas=['Bırakan','Bırakma Tarihi','Altın (gr)','Para (TL)','Teslim Geçmişi','Kalan','İşlem'];
+body.innerHTML = items.length ? `<div class="overflow-x-auto"><table class="w-full text-left text-sm border-collapse"><thead><tr class="text-gray-400 text-[11px] uppercase border-b border-obsidian-700">${bas.map(b=>`<th class="p-2 font-medium whitespace-nowrap">${b}</th>`).join('')}</tr></thead><tbody class="divide-y divide-obsidian-700/60">${items.map(e => {
+const k=(alan,val,tip='text')=>`<td class="p-1.5"><input id="em-${e.id}-${alan}" type="${tip}" value="${val}" onchange="emanetDuzenle('${e.id}','${alan}',this.value)" class="${KUTU}"></td>`;
+const alinan=e.takes||(e.takenDate?[{date:e.takenDate,gold:e.takenGold,cash:e.takenCash}]:[]);
+return `<tr>${k('by',e.by||cust.name)}${k('leftDate',e.leftDate,'date')}${k('leftGold',yaz(e.leftGold))}${k('leftCash',yaz(e.leftCash,2))}
+<td class="p-2 text-xs text-rose-300 whitespace-nowrap">${alinan.map(a=>`${formatDateTR(a.date)}: ${fmtNum(a.gold)} gr / ${fmtTL(a.cash)}`).join('<br>')||'Henüz alınmadı'}${(e.gives||[]).map(a=>`<br><span class="text-emerald-300">+ ${formatDateTR(a.date)} teslim alındı: ${fmtNum(a.gold)} gr / ${fmtTL(a.cash)}</span>`).join('')}</td>
+<td class="p-2 text-xs font-bold text-gold-300 whitespace-nowrap">${fmtNum(e.leftGold-e.takenGold)} gr<br>${fmtTL(e.leftCash-e.takenCash)}</td>
+<td class="p-2 whitespace-nowrap"><button onclick="addEscrow('${e.id}')" class="text-xs px-2 py-1 rounded-lg bg-obsidian-700 text-emerald-300">Teslim al</button> <button onclick="takeEscrow('${e.id}')" class="text-xs px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300">Teslim et</button> <button onclick="deleteEscrowItem('${e.id}')" title="Sil" class="text-gray-500 hover:text-rose-400 align-middle"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td></tr>`;
+}).join('')}</tbody></table></div>` : `<div class="p-6 text-center text-gray-500 text-sm">Bu müşteriye ait emanet kaydı bulunmuyor.</div>`;
+if (window.lucide) lucide.createIcons();
+}
+
+function emanetDuzenle(id,alan,deger){const e=escrowData.find(x=>x.id===id);if(!e)return;
+const hata=m=>{showToast(m);renderEscrowSection();};
+if(alan==='leftGold'||alan==='leftCash'){const v=num(deger),alinan=Number(e[alan==='leftGold'?'takenGold':'takenCash']);
+if(!(v>=0)||v<alinan)return hata('Miktar, geri alınandan az olamaz.');e[alan]=v;}
+else{if(alan==='leftDate'&&!deger)return hata('Geçerli bir tarih seçin.');e[alan]=deger;}
+yenidenCiz();}
+
+function deleteEscrowItem(id) {
+ if (!confirm('Bu kayıt silinsin mi?')) return;
+            escrowData = escrowData.filter(e => e.id !== id);
+            saveStateToStorage();
+            renderEscrowSection();
+            showToast('Emanet kaydı silindi.');
+        }
+
+        // ==================== ÇALIŞANLAR ====================
+        function renderEmployees() {
+            const total = employees.reduce((a, e) => a + Number(e.assignedGold), 0);
+            const statEl = document.getElementById('stat-assigned-gold');
+            if (statEl) statEl.textContent = `${fmtNum(total)} gr`;
+
+            const grid = document.getElementById('employees-grid');
+            if (!grid) return;
+            grid.innerHTML = employees.map(e => `
+                <div class="bg-obsidian-800 rounded-2xl p-5 border border-obsidian-700 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-white">${e.name}</h4>
+                            <p class="text-xs text-gray-400">${e.role}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${e.status === 'Aktif' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'}">${e.status}</span>
+                    </div>
+                    <div class="pt-3 border-t border-obsidian-700 flex items-center justify-between text-sm">
+                        <span class="text-gray-400">Zimmetli Altın</span>
+                        <strong class="text-gold-300">${fmtNum(e.assignedGold)} gr ≈ ${tlKur(e.assignedGold)}</strong>
+ </div>
+ <div class="text-xs text-gray-400">Maaş ${fmtTL(e.salary)} · Alınan ${fmtTL(e.advance)} · Borç ${fmtTL(e.debt)}</div>
+ <div><button onclick="editEmployee('${e.id}')" class="text-xs text-gold-300 underline">Düzenle</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== KUR & ÇEVİRİCİ ====================
+        function renderRates() {
+            const grid = document.getElementById('rates-grid');
+ document.getElementById('rates-updated-time').textContent = ratesAt ? '• Son güncelleme: ' + ratesAt : '• ÖRNEK KUR, güncelleyin';
+            if (!grid) return;
+            grid.innerHTML = Object.values(ratesData).map(r => {
+                const up = r.change >= 0;
+                return `
+                    <div class="bg-obsidian-800 rounded-2xl p-4 border border-obsidian-700">
+                        <p class="text-xs text-gray-400">${r.label}</p>
+                        <p class="text-xl font-bold text-white mt-1">${fmtTL(r.price)}</p>
+ <p class="text-[11px] text-gray-400">${r.buy ? "Alış " + fmtTL(r.buy) : ""}</p>
+                        <p class="text-xs font-semibold mt-1 ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '▲' : '▼'} %${Math.abs(r.change).toFixed(2)}</p>
+                    </div>
+                `;
+            }).join('');
+            runConverter();
+        }
+
+const KUR_URL='https://finans.truncgil.com/v4/today.json';
+let manualRates=localStorage.getItem('elle_kur')==='1',lastFetch=0,fetching=false,sourceTime='';
+const tlKur=g=>fmtTL(g*ratesData.has.price);
+function parseRates(text){try{return JSON.parse(text);}catch(_){const o={};for(const m of text.matchAll(/"([A-Z0-9_]+)"\s*:\s*(\{[^{}]*\})/g)){try{o[m[1]]=JSON.parse(m[2]);}catch(e){}}const d=text.match(/"Update_Date"\s*:\s*"([^"]+)"/);if(d)o.Update_Date=d[1];return o;}}
+function kurDurumu(err){const el=document.getElementById('rate-badge');if(!el)return;const eski=!manualRates&&Date.now()-lastFetch>300000;
+el.textContent=`Has: ${fmtTL(ratesData.has.price)} · USD: ${fmtTL(ratesData.usd.price)} · `+(manualRates?'ELLE KUR (otomatik kapalı)':!lastFetch?(err?'⚠ Kur alınamadı, eski/örnek değer':'kur alınıyor…'):(eski||err?'⚠ güncel değil, ':'canlı, ')+'kaynak saati '+(sourceTime||'?'));
+document.getElementById('auto-btn').classList.toggle('hidden',!manualRates);}
+async function getir(url){const c=new AbortController(),z=setTimeout(()=>c.abort(),8000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(z);}}
+async function anaKaynak(){const d=parseRates(await getir(KUR_URL+'?t='+Date.now()));
+const map={has:d.HAS||d.GRA,k22:d.YIA,k18:d['18AYARALTIN'],k14:d['14AYARALTIN'],ceyrek:d.CEYREKALTIN,usd:d.USD,eur:d.EUR};
+if(!(Number(map.has?.Selling)>0))throw new Error('altın fiyatı gelmedi');
+const o={};for(const [k,v] of Object.entries(map))if(Number(v?.Selling)>0)o[k]={price:Number(v.Selling),buy:Number(v.Buying),change:Number(v.Change)||0};
+return {o,saat:d.Update_Date||''};}
+async function yedekKaynak(){const [f,x]=await Promise.all([getir('https://open.er-api.com/v6/latest/USD'),getir('https://api.gold-api.com/price/XAU')]).then(a=>a.map(JSON.parse));
+const tl=Number(f.rates?.TRY),eur=Number(f.rates?.EUR),ons=Number(x.price);if(!(tl>0&&eur>0&&ons>0))throw new Error('yedek kaynak boş');
+const has=ons/31.1035*tl,y=n=>({price:Math.round(n*100)/100,buy:0,change:0});
+return {o:{has:y(has),k22:y(has*.916),k18:y(has*.75),k14:y(has*.585),ceyrek:y(has*1.6065),usd:y(tl),eur:y(tl/eur)},saat:new Date().toLocaleTimeString('tr-TR')+' (yaklaşık, uluslararası piyasa; döviz günlük)'};}
+async function simulateRateUpdate(manual){if(manualRates&&!manual)return kurDurumu();if(fetching)return;fetching=true;
+try{const v=await anaKaynak().catch(yedekKaynak);
+for(const [k,d] of Object.entries(v.o))Object.assign(ratesData[k],d);
+manualRates=false;localStorage.removeItem('elle_kur');lastFetch=Date.now();sourceTime=v.saat;ratesAt=nowDateTimeTR();saveStateToStorage();renderAll();kurDurumu();if(manual)showToast('Kurlar güncellendi.');}
+catch(e){kurDurumu(true);if(manual)showToast('Kur alınamadı. İnternet bağlantısını kontrol edin.');}finally{fetching=false;}}
+
+
+function runConverter() {
+            const amt = parseFloat(document.getElementById('conv-amount')?.value) || 0;
+            const type = document.getElementById('conv-type')?.value || 'has';
+            const rate = ratesData[type]?.price || 0;
+            const res = document.getElementById('conv-result');
+            if (res) res.textContent = fmtTL(amt * rate);
+        }
+
+        // ==================== BLUETOOTH & HASSAS TERAZİ ====================
+        function renderBluetoothDevices() {
+            const grid = document.getElementById('bt-devices-grid');
+            if (!grid) return;
+            grid.innerHTML = bluetoothDevices.map(d => {
+                const conn = d.baud ? !!acikPortlar[d.id] : d.status === 'Bağlı';
+                return `
+                    <div class="bg-obsidian-800 rounded-2xl p-4 border border-obsidian-700 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-semibold text-white text-sm">${d.name}</h4>
+                            <p class="text-xs text-gray-400 mt-0.5">${d.type}${d.baud ? ` • Kablo ${d.baud} ${d.bits}${d.parity}1` : ''} • <span class="${conn ? 'text-emerald-400' : 'text-gray-500'}">${conn ? 'Bağlı' : 'Bağlı Değil'}</span></p>
+                        </div>
+                        <button onclick="toggleBluetoothStatus('${d.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${conn ? 'bg-rose-500/15 text-rose-300' : 'bg-sky-500/15 text-sky-300'}">
+                            ${conn ? 'Kes' : 'Bağlan'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleBluetoothStatus(id) {
+            const d = bluetoothDevices.find(x => x.id === id);
+            if (!d) return;
+            if (d.baud) return acikPortlar[id] ? kabloKes(id) : kabloBaglan(d);
+            d.status = d.status === 'Bağlı' ? 'Bağlı Değil' : 'Bağlı';
+            saveStateToStorage();
+            renderBluetoothDevices();
+        }
+
+        async function scanBluetoothDevice() {
+            if (!navigator.bluetooth) {
+                showToast('Bu tarayıcı Web Bluetooth API desteklemiyor. Örnek cihaz ekleyebilirsiniz.');
+                return;
+            }
+            try {
+                const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true });
+                bluetoothDevices.push({
+                    id: 'bt-' + Date.now(),
+                    name: device.name || 'Bilinmeyen BT Cihazı',
+                    type: 'Terazi / BT',
+                    status: 'Bağlı'
+                });
+                saveStateToStorage();
+                renderBluetoothDevices();
+                showToast(`${device.name || 'Cihaz'} bağlandı.`);
+            } catch (_) {
+                showToast('Bluetooth tarama iptal edildi.');
+            }
+        }
+
+        function addMockBluetoothDevice() {
+            bluetoothDevices.push({
+                id: 'bt-' + Date.now(),
+                name: 'Hassas Terazi #' + (bluetoothDevices.length + 1),
+                type: 'Terazi',
+                status: 'Bağlı'
+            });
+            saveStateToStorage();
+            renderBluetoothDevices();
+            showToast('Örnek terazi eklendi.');
+        }
+
+        function renderScaleLogs() {
+            const tbody = document.getElementById('scale-logs-body');
+ const sel = document.getElementById('scale-customer-input'), old = sel.value;
+ sel.innerHTML = customersData.map(c => `<option>${c.name}</option>`).join(''); if (customersData.some(c => c.name === old)) sel.value = old;
+            if (!tbody) return;
+            tbody.innerHTML = scaleLogs.length ? scaleLogs.map(log => `
+                <tr class="hover:bg-obsidian-700/30">
+                    <td class="p-3 text-gray-300 whitespace-nowrap text-xs"><button onclick="editScaleDate('${log.id}')" title="Tarihi değiştir" class="underline decoration-dotted">${log.datetime}</button></td>
+                    <td class="p-3 text-white text-xs">${log.karat}</td>
+                    <td class="p-3 text-gray-400 text-xs">${log.note || '-'}</td>
+                    <td class="p-3 text-right font-bold text-gold-300 whitespace-nowrap">${fmtNum(log.weight)} gr<span class="block text-[11px] font-normal text-gray-400">${tlKur(log.weight * ({ "22": .916, "18": .75, "14": .585 }[log.karat.slice(0, 2)] || .995))}</span></td>
+                    <td class="p-3">
+                        <select onchange="updateScaleLogField('${log.id}', 'customer', this.value)" class="bg-obsidian-900 border border-obsidian-600 rounded-lg px-2 py-1 text-xs text-white outline-none">
+                            ${customersData.map(c => `<option value="${c.name}" ${log.customer === c.name ? 'selected' : ''}>${c.name}</option>`).join('')}
+                        </select>
+                    </td>
+                    <td class="p-3">
+                        <select onchange="updateScaleLogField('${log.id}', 'direction', this.value)" class="bg-obsidian-900 border border-obsidian-600 rounded-lg px-2 py-1 text-xs font-semibold outline-none ${log.direction === 'Giriş' ? 'text-rose-400' : 'text-emerald-400'}">
+                            <option value="Giriş" ${log.direction === 'Giriş' ? 'selected' : ''}>Giriş (-)</option>
+                            <option value="Çıkış" ${log.direction === 'Çıkış' ? 'selected' : ''}>Çıkış (+)</option>
+                        </select>
+                    </td>
+                    <td class="p-3 text-center">
+                        <button onclick="deleteScaleLog('${log.id}')" class="text-gray-500 hover:text-rose-400 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </td>
+                </tr>
+            `).join('') : `<tr><td colspan="7" class="p-6 text-center text-gray-500">Henüz tartım kaydı yok.</td></tr>`;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function updateScaleLogField(id, field, value) {
+            const log = scaleLogs.find(l => l.id === id);
+            if (!log) return;
+            log[field] = value;
+            saveStateToStorage();
+            renderScaleLogs();
+        }
+
+        function recordScaleLogFromForm() {
+            const w = parseFloat(document.getElementById('scale-weight-input')?.value);
+            if (!w || w <= 0) {
+                showToast('Lütfen geçerli bir ağırlık girin.');
+                return;
+            }
+            scaleLogs.unshift({
+                id: 'sc-' + Date.now(),
+                datetime: nowDateTimeTR(),
+                karat: document.getElementById('scale-karat-input')?.value || '22 Ayar',
+                customer: document.getElementById('scale-customer-input')?.value || '',
+                direction: document.getElementById('scale-direction-input')?.value || 'Giriş',
+                note: document.getElementById('scale-note-input')?.value || 'Manuel tartım',
+                weight: w
+            });
+            document.getElementById('scale-weight-input').value = '';
+            document.getElementById('scale-note-input').value = '';
+            saveStateToStorage();
+            renderScaleLogs();
+            showToast(`${fmtNum(w)} gr tartım kaydedildi.`);
+        }
+
+const acikPortlar={};
+function manualDevice(){formModal('Manuel cihaz kurulumu (kablolu)',[['name','Cihaz adı','Dijital Tartı'],['type','Cihaz türü','Terazi'],['baud','Baud hızı (cihaz kılavuzunda yazar)','9600'],['bits','Veri biti (7 veya 8)','8'],['parity','Eşlik: N (yok), E (çift), O (tek)','N']],v=>{
+const baud=Number(v.baud),bits=Number(v.bits),parity=String(v.parity||'').toUpperCase();
+if(!v.name)return 'Cihaz adı girin.';if(!(Number.isInteger(baud)&&baud>0)||![7,8].includes(bits)||!['N','E','O'].includes(parity))return 'Bağlantı ayarlarını kontrol edin.';
+bluetoothDevices.push({id:'bt-'+Date.now(),name:v.name,type:v.type||'Terazi',status:'Bağlı Değil',baud,bits,parity});});}
+async function kabloBaglan(d){
+if(!navigator.serial)return showToast('Kablolu bağlantı için bilgisayarda Chrome veya Edge kullanın.');
+let port,id=d.id;
+try{port=await navigator.serial.requestPort();await port.open({baudRate:d.baud,dataBits:d.bits,parity:{N:'none',E:'even',O:'odd'}[d.parity]});}
+catch(_){return showToast('Bağlantı kurulamadı. Kabloyu ve ayarları kontrol edin.');}
+const reader=port.readable.getReader(),cozucu=new TextDecoder();acikPortlar[id]={reader};renderBluetoothDevices();showToast(`${d.name} bağlandı.`);
+let buf='';
+try{for(;;){const{value,done}=await reader.read();if(done)break;buf+=cozucu.decode(value,{stream:true});const satirlar=buf.split(/[\r\n]+/);buf=satirlar.pop();
+for(const l of satirlar){const m=l.match(/\d+([.,]\d+)?/);if(m&&/terazi|tart/i.test(d.type+' '+d.name))document.getElementById('scale-weight-input').value=Number(m[0].replace(',','.'));}}}
+catch(_){showToast(`${d.name} bağlantısı kesildi.`);}
+finally{reader.releaseLock();try{await port.close();}catch(_){}delete acikPortlar[id];renderBluetoothDevices();}}
+function kabloKes(id){acikPortlar[id]?.reader.cancel();}
+function connectScale(){let d=bluetoothDevices.find(x=>x.baud&&/terazi|tart/i.test(x.type+' '+x.name));
+if(!d)return manualDevice();if(acikPortlar[d.id])return showToast('Terazi zaten bağlı.');kabloBaglan(d);}
+
+function deleteScaleLog(id) {
+ if (!confirm('Bu kayıt silinsin mi?')) return;
+            scaleLogs = scaleLogs.filter(l => l.id !== id);
+            saveStateToStorage();
+            renderScaleLogs();
+        }
+
+        // ==================== MODAL İŞLEMLERİ ====================
+        function openActionModal(type) {
+            const modal = document.getElementById('action-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            if (!modal || !body) return;
+
+            const today = localDay();
+
+            if (type === 'cash') {
+                title.textContent = 'Yeni Kasa (Para) Hareketi';
+                body.innerHTML = `
+                    <input id="m-cash-desc" type="text" placeholder="Açıklama" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    <div class="grid grid-cols-2 gap-3">
+                        <select id="m-cash-cat" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <option value="Gelir">Gelir (+)</option>
+                            <option value="Gider">Gider (-)</option>
+                        </select>
+                        <select id="m-cash-acc" class="col-span-2 bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white"><option>TL</option><option>USD</option><option>EUR</option><option value="ALTIN">ALTIN (has gr)</option></select>
+ <input id="m-cash-amt" type="number" step="any" placeholder="Tutar" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+                    <button onclick="submitCashModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm">Kaydet</button>
+                `;
+            } else if (type === 'escrow') {
+                title.textContent = 'Yeni Emanet Kaydı';
+                body.innerHTML = `
+                    <select id="m-esc-cust" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        ${customersData.map(c => `<option value="${c.id}" ${c.id === selectedEscrowCustomerId ? 'selected' : ''}>${c.name}</option>`).join('')}
+                    </select>
+                    <input id="m-esc-note" type="text" placeholder="Not / Açıklama" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    <div class="grid grid-cols-2 gap-3">
+                        <input id="m-esc-lgold" type="number" step="0.01" placeholder="Bırakılan Altın (gr)" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        <input id="m-esc-lcash" type="number" step="0.01" placeholder="Bırakılan Para (TL)" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+                    <button onclick="submitEscrowModal('${today}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm">Kaydet</button>
+                `;
+            } else {
+                title.textContent = 'Yeni Altın Hesabı Hareketi';
+                body.innerHTML = `
+                    <select id="m-gold-cust" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                        ${customersData.map(c => `<option value="${c.id}" ${c.id === selectedCustomerId ? 'selected' : ''}>${c.name}</option>`).join('')}
+                    </select>
+                    <div class="grid grid-cols-2 gap-3">
+                        <select id="m-gold-dir" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                            <option value="Giriş">Giriş (-)</option>
+                            <option value="Çıkış">Çıkış (+)</option>
+                        </select>
+                        <input id="m-gold-amt" type="number" step="0.01" placeholder="Gram" class="bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    </div>
+                    <select id="m-gold-mil" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white"><option value="1">Has (1.000)</option><option value="0.995">24 ayar (0.995)</option><option value="0.916">22 ayar (0.916)</option><option value="0.750">18 ayar (0.750)</option><option value="0.585">14 ayar (0.585)</option></select>
+ <input id="m-gold-note" type="text" placeholder="Açıklama" class="w-full bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                    <button onclick="submitGoldModal('${today}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 text-obsidian-950 font-bold text-sm">Kaydet</button>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeActionModal() {
+            const modal = document.getElementById('action-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+function submitGoldModal(today){const g=num(document.getElementById('m-gold-amt').value),m=Number(document.getElementById('m-gold-mil').value),cid=document.getElementById('m-gold-cust').value;
+if(!cid)return showToast('Önce müşteri ekleyin.');if(!(g>0))return showToast('Geçerli bir gram girin.');
+goldTransactions.unshift({id:'g-'+Date.now(),date:today,customerId:cid,direction:document.getElementById('m-gold-dir').value,note:(document.getElementById('m-gold-note').value||'Manuel işlem')+(m<1?` (${g} gr × ${m})`:''),amount:Math.round(g*m*1000)/1000});
+selectedCustomerId=cid;saveStateToStorage();renderGoldSection();closeActionModal();showToast('Altın hareketi eklendi.');}
+
+
+        function submitCashModal() {
+            const amt = parseFloat(document.getElementById('m-cash-amt')?.value);
+            if (!amt || amt <= 0) return showToast('Geçerli bir tutar girin.');
+            const cat = document.getElementById('m-cash-cat').value;
+            cashTransactions.unshift({
+                id: 'c-' + Date.now(),
+                date: localDay(),
+                desc: document.getElementById('m-cash-desc').value || cat,
+                category: cat,
+                account: document.getElementById('m-cash-acc').value,
+                amount: cat === 'Gider' ? -amt : amt
+            });
+            saveStateToStorage();
+            renderCashTable();
+            closeActionModal();
+            showToast('Kasa hareketi eklendi.');
+        }
+
+function submitEscrowModal(today){const g=num(document.getElementById('m-esc-lgold').value)||0,c=num(document.getElementById('m-esc-lcash').value)||0,cid=document.getElementById('m-esc-cust').value;
+if(!cid||g<0||c<0||!(g+c>0))return showToast('Müşteri ve sıfırdan büyük miktar girin.');
+escrowData.unshift({id:'e-'+Date.now(),customerId:cid,leftDate:today,leftGold:g,leftCash:c,takenDate:'',takenGold:0,takenCash:0,note:document.getElementById('m-esc-note').value||'Emanet'});
+selectedEscrowCustomerId=cid;saveStateToStorage();renderEscrowSection();closeActionModal();showToast('Emanet kaydı eklendi.');}
+
+
+        // ==================== SESLİ KOMUT (SEKMELER ARASI AKTİF) ====================
+let recognition=null,isListening=false,pending=null,kuyruk=[],eksik='',toplanan=null,sonSes=['',0];
+const SAYI={sıfır:0,bir:1,iki:2,üç:3,dört:4,beş:5,altı:6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,kırk:40,elli:50,altmış:60,yetmiş:70,seksen:80,doksan:90,yüz:100,bin:1000};
+function num(v){v=String(v??'').trim();if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(v)||v.includes(','))v=v.replace(/\./g,'').replace(',','.');return Number(v||NaN);}
+const kucuk=s=>String(s).toLocaleLowerCase('tr-TR');
+function normalize(text){
+ let t=kucuk(text).replace(/₺/g,' lira ').replace(/\$/g,' dolar ').replace(/€/g,' euro ').replace(/['’]\S*/g,'').replace(/[!?;]|[.,:](?!\d)/g,' ').replace(/(\d)(gr|gram|tl|lira)(?![a-zçğıöşü])/g,'$1 $2').replace(/\bgr\b/g,'gram');
+ const w=duzelt(esanlam(t)).split(/\s+/).filter(Boolean),out=[];let total=0,part=0,on=false,carp=false;
+ const flush=()=>{if(on)out.push(String(total+part));total=part=0;on=carp=false;};
+ w.forEach((x,i)=>{
+  if(x==='bir'&&!on&&!/^(gram|lira|tl|dolar|euro|milyon|bin|yüz|buçuk)$/.test(w[i+1]||''))return;
+  if(Object.hasOwn(SAYI,x)){const v=SAYI[x];if(v===100){part=(part||1)*100;carp=true;}else if(v===1000){total+=(part||1)*1000;part=0;carp=true;}else{part+=v;carp=v>=20||v===10;}on=true;}
+  else if(/^\d+$/.test(x)){if(on&&carp)part+=+x;else{flush();part=+x;on=true;}carp=false;}
+  else{flush();out.push(x);}
+ });
+ flush();
+ t=out.join(' ').replace(/(\d+) virgül (\d+)/g,'$1,$2').replace(/(\d+) buçuk/g,'$1,5').replace(/\byarım gram/g,'0,5 gram');
+ t=t.replace(/\b0[.,](\d{3}) (?:milyem|milyen)/g,'$1 milyem').replace(/\bmily[ea][mn] (\d{3})\b/g,'$1 milyem');
+ if(/gram/.test(t))t=t.replace(/\b([3-9]\d\d) (?:mily[eao][mn](?:luk)?|milim)(?! ?(?:lira|tl))/g,'$1 milyem').replace(/\b(916|995|999|875|750|585|333)\b(?! ?(?:milyem|gram|lira|tl))/g,'$1 milyem');
+ return t.replace(/(\d+(?:,\d+)?) milyon\b/g,(_,n)=>String(num(n)*1e6));
+}
+function voiceStatus(msg){const el=document.getElementById('voice-status');el.textContent=msg;if(toplanan)toplanan.push(msg);}
+function ask(summary,run){pending=run;voiceStatus(summary+' — "kaydet" veya "iptal" deyin.');document.getElementById('voice-ok').classList.remove('hidden');}
+function finish(ok){const run=pending;pending=null;document.getElementById('voice-ok').classList.add('hidden');if(!run)return voiceStatus('Onay bekleyen işlem yok.');if(ok){const once=JSON.stringify(collectState());run();oncekiDurum=once;saveStateToStorage();renderAll();voiceStatus('Kaydedildi.');sirayiYurut(['Kaydedildi.']);}else{kuyruk=[];voiceStatus('İptal edildi.');}}
+const EK='(?:e|a|ye|ya|i|ı|u|ü|yi|yı|in|ın|un|ün|nin|nın|de|da|te|ta|den|dan|ten|tan|le|la|yle|yla)?';
+function bulAd(list,t){const var_=n=>new RegExp('(^| )'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+EK+'( |$)').test(t);
+ const tam=[...list].sort((a,b)=>b.name.length-a.name.length).find(x=>var_(kucuk(x.name)));if(tam)return tam;
+ const ilk=list.filter(x=>var_(kucuk(x.name).split(' ')[0]));return ilk.length===1?ilk[0]:undefined;}
+const miktar=(t,birim)=>{const m=t.match(new RegExp('(\\d[\\d.,]*) ?(?:'+birim+')(?![a-zçğıöşü])'));return m?num(m[1]):0;};
+const baslik=s=>s.replace(/(^| )\S/g,c=>c.toLocaleUpperCase('tr-TR'));
+const DOLGU=new Set('gram milyem ayar giriş girişi çıkış çıkışı girdi çıktı verdim verdik gitti aldım aldık geldi getirdi altın altını has hesap hesabı hesabına hesabını müşteri müşterinin müşterisi müşteriye müşteriyi isim ismi adı adında isimli için bugün işle işlem yaz ekle ekleyin kaydet olarak olsun yap yapın aç açın oluştur lütfen tane ve şey bana ona ile olan yeni gir şimdi kadar hurda bilezik külçe işte bu şu onun kendisi adlı müşterimiz hanım bey yapıldı yaptı hesaba defterine deftere tanımla açar telefon telefonu numara numarası çalışan personel usta kalfa çırak baş görevi emanet teslim bırak bıraktı geri lira tl dolar euro de da ki bir miktar ağırlık'.split(' '));
+const isimBul=t=>t.split(' ').filter(w=>w&&!DOLGU.has(w)&&!/\d/.test(w)).slice(0,3).join(' ');
+const AYLAR='ocak şubat mart nisan mayıs haziran temmuz ağustos eylül ekim kasım aralık'.split(' ');
+function tarihBul(t){const d=new Date();let m,bulundu=false;
+ if(/\bdün\b/.test(t)){d.setDate(d.getDate()-1);bulundu=true;}else if(/\bbugün\b/.test(t))bulundu=true;
+ else if(m=t.match(/\b(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?\b/)){d.setFullYear(+(m[3]||d.getFullYear()),m[2]-1,+m[1]);bulundu=d.getDate()===+m[1];}
+ else if(m=t.match(new RegExp('\\b(\\d{1,2}) ('+AYLAR.join('|')+')\\S*(?: (\\d{4}))?'))){d.setFullYear(+(m[3]||d.getFullYear()),AYLAR.indexOf(m[2]),+m[1]);bulundu=d.getDate()===+m[1];}
+ const s=t.match(/saat\S* (\d{1,2})(?:[:. ](\d{2})\b)?/);if(s&&+s[1]<24&&+(s[2]||0)<60){d.setHours(+s[1],+(s[2]||0),0);bulundu=true;}
+ return bulundu?{d,saatli:!!s}:null;}
+function editScaleDate(id){const l=scaleLogs.find(x=>x.id===id);if(!l)return;formModal('Tartım tarihini değiştir',[['dt','Tarih ve saat (GG.AA.YYYY SS:DD:ss)',l.datetime]],v=>{if(!/^\d{1,2}\.\d{1,2}\.\d{4}( \d{1,2}:\d{2}(:\d{2})?)?$/.test(v.dt))return 'Biçim: 05.12.2026 14:30';l.datetime=v.dt;});}
+function dinlemeyiKapat(){if(isListening)toggleVoiceCommand();}
+function sirayiYurut(once){toplanan=[...(once||[])];while(kuyruk.length&&!pending)tekKomut(kuyruk.shift());if(toplanan.length)document.getElementById('voice-status').textContent=toplanan.join(' · ');toplanan=null;}
+function handleVoiceCommand(text){
+ const sade=x=>kucuk(String(x)).replace(/[.!?,]/g,'').trim(),ozel=komutlar().find(k=>sade(k.soz)===sade(text));if(ozel)text=ozel.komut;
+ const p=String(text).split(/(?:^|[\s,.])(?:ondan sonra|daha sonra|sonrasında|sonra|ardından)(?=[\s,.]|$)|\.\s+(?=\D)/i).map(s=>s.trim()).filter(Boolean);
+ if(!p.length)return;
+ if(pending&&p.length===1)return tekKomut(p[0]);
+ kuyruk=p;pending=null;document.getElementById('voice-ok').classList.add('hidden');sirayiYurut();
+}
+function tekKomut(text){
+ let t=normalize(text);const say=voiceStatus;if(!t)return;
+ if(/^((evet|tamam|hadi) )?(kaydet|onayla|onaylıyorum|evet|tamam|doğru)( lütfen)?$/.test(t)){if(pending)return finish(true);const b=document.querySelector('#modal-body button');if(b&&!document.getElementById('action-modal').classList.contains('hidden'))return b.click();return finish(false);}
+ if(/^((hayır|yok) )?(iptal( et)?|vazgeç|hayır|kapat)$/.test(t)){eksik='';closeActionModal();return finish(false);}
+ if(/(dinlemeyi|mikrofonu|sesi) (kapat|durdur)|dinlemeyi bırak/.test(t))return dinlemeyiKapat();
+ if(eksik&&(/^(giriş|çıkış)$/.test(t)||t.split(' ').length<3&&bulAd(customersData,t)))t=eksik+' '+t;
+ eksik='';
+ const has=re=>re.test(t);
+ // müşteri adı değiştirme: "Ahmet ismini Mehmet Kaya olarak değiştir"
+ const ad=kucuk(String(text)).replace(/['’]\S*/g,'').replace(/[.!?,]/g,' ').replace(/\s+/g,' ').trim().match(/^(?:müşteri )?(.+?)(?: müşterisinin| müşterinin| müşterisi)? (?:adını|ismini|adı|ismi) (.+?)(?: olarak)? (?:değiştir|yap|güncelle|düzelt|olsun)$/);
+ if(ad){const m=bulAd(customersData,ad[1]),yeni=baslik(ad[2]);
+  if(m){if(customersData.some(x=>x!==m&&kucuk(x.name)===kucuk(yeni)))return say('Bu isimde başka bir müşteri var.');return ask(`${m.name} → ${yeni}`,()=>musteriAdDegistir(m,yeni));}}
+ if(has(/yedek(ten)? .*(yükle|kurtar)|yedeği (yükle|geri)/))return say('Dosya seçimi için üstteki "Kurtar" düğmesine dokunun.');
+ if(has(/yedek/))return exportBackupJSON();
+ if(has(/(cihaz.*(tara|bağla))|terazi\S* bağla/)){switchTab('bluetooth');return say('Tarayıcı bağlantı için dokunma ister: "Teraziyi Bağla" ya da "Cihaz Tara" düğmesine basın.');}
+ const gram=miktar(t,'gram'),ayar=(t.match(/(24|22|18|14) ayar/)||[])[1],milyem=+(t.match(/(\d{3}) milyem/)||[])[1]||0;
+ const para=miktar(t,'lira|tl|dolar|euro'),sayi=num((t.replace(/(24|22|18|14) ayar|\d{3} milyem/g,'').match(/\d[\d.,]*/)||[])[0]);
+ const out=has(/çıkış|çıktı|verdim|verdik|gitti/),inn=has(/giriş|girdi|aldım|aldık|geldi|getirdi/);
+ const c=bulAd(customersData,t);
+ if(ekKomut(t,text,c))return;
+ if(has(/günlük|döküm|günün hareket|bugünkü/)&&!gram&&!para){const x=tarihBul(t),i=document.getElementById('daily-date');i.value=x?new Date(x.d.getTime()-x.d.getTimezoneOffset()*60000).toISOString().slice(0,10):localDay();switchTab('daily');return say(formatDateTR(i.value)+' dökümü açıldı.');}
+ // kur
+ if(has(/(^| )(kur|kuru|kurunu|kurları|kurlarını)( |$)|çevirici/)){switchTab('rates');
+  const m=t.match(/(has|çeyrek|dolar|euro|22 ayar|18 ayar|14 ayar).*?kur\S* (?:.*? )?(\d[\d.,]*)/);
+  if(m){const k={has:'has','çeyrek':'ceyrek',dolar:'usd',euro:'eur','22 ayar':'k22','18 ayar':'k18','14 ayar':'k14'}[m[1]],v=num(m[2]);if(!(v>0))return say('Geçerli bir kur söyleyin.');return ask(`${ratesData[k].label} kuru ${fmtTL(v)}`,()=>{Object.assign(ratesData[k],{price:v,change:0,buy:0});lockRates();});}
+  if(has(/güncelle|yenile|çek|otomatik/)){say('Kurlar alınıyor…');return simulateRateUpdate(true);}
+  return say('Kur sekmesi açıldı.');}
+ if(has(/çevir|hesapla/)&&sayi>0){switchTab('rates');const k=has(/dolar/)?'usd':has(/euro/)?'eur':has(/çeyrek/)?'ceyrek':ayar&&ayar!=='24'?'k'+ayar:'has';document.getElementById('conv-type').value=k;document.getElementById('conv-amount').value=sayi;runConverter();return say(`${sayi} ${ratesData[k].label}: ${document.getElementById('conv-result').textContent}`);}
+ // tartım
+ if(has(/tartım|tartı |terazi|(^| )tart( |$)/)){switchTab('bluetooth');const list=c?scaleLogs.filter(l=>l.customer===c.name):scaleLogs,son=list[0];
+  if(has(/sil/)){if(!son)return say('Tartım kaydı yok.');return ask(`Silinecek tartım: ${son.customer}, ${fmtNum(son.weight)} gr, ${son.datetime}`,()=>{scaleLogs=scaleLogs.filter(l=>l.id!==son.id);});}
+  if(has(/tarih|saati/)){if(!son)return say('Tartım kaydı yok.');const x=tarihBul(t);if(!x){editScaleDate(son.id);return say('Yeni tarihi pencereye yazın.');}
+   const eski=son.datetime.split(' '),gun=has(/dün|bugün|\d[./]\d|ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık/)?x.d.toLocaleDateString('tr-TR'):eski[0],yeni=gun+' '+(x.saatli?x.d.toLocaleTimeString('tr-TR'):eski[1]||'');
+   return ask(`${son.customer} ${fmtNum(son.weight)} gr: ${son.datetime} → ${yeni}`,()=>{son.datetime=yeni;});}
+  const w=gram||(has(/kaydet/)?num(document.getElementById('scale-weight-input').value):0);
+  if(w>0){if(!c){eksik=t;return say('Kayıtlı bir müşteri adı söyleyin.');}if(out===inn){eksik=t;return say('"giriş" mi "çıkış" mı?');}
+   const karat=ayar?(ayar==='24'?'24 Ayar (Has)':ayar+' Ayar'):document.getElementById('scale-karat-input').value,dir=out?'Çıkış':'Giriş';
+   return ask(`Tartım: ${c.name}, ${fmtNum(w)} gr, ${karat}, ${dir}`,()=>scaleLogs.unshift({id:'sc-'+Date.now(),datetime:nowDateTimeTR(),karat,customer:c.name,direction:dir,note:'Sesli tartım',weight:w}));}
+  const top=d=>list.filter(l=>l.direction===d).reduce((a,l)=>a+Number(l.weight),0);
+  return say(`${c?c.name+': ':''}${list.length} tartım, giriş ${fmtNum(top('Giriş'))} gr, çıkış ${fmtNum(top('Çıkış'))} gr${son?`. Son: ${son.customer} ${fmtNum(son.weight)} gr, ${son.datetime}`:''}`);}
+ // silme
+ if(has(/(^| )(sil|siler misin|silin)( |$)|geri al/)){
+  if(has(/müşteri/)){if(!c)return say('Silinecek müşterinin adını söyleyin.');if([goldTransactions,escrowData].some(a=>a.some(x=>x.customerId===c.id))||scaleLogs.some(l=>l.customer===c.name))return say(c.name+' için kayıtlar var; önce kayıtları silin.');return ask(`Müşteri silinecek: ${c.name}`,()=>{customersData=customersData.filter(x=>x.id!==c.id);selectedCustomerId=selectedEscrowCustomerId=customersData[0]?.id||'';});}
+  const tur=has(/emanet/)?'escrow':has(/kasa|para|gelir|gider/)?'cash':has(/altın/)?'gold':currentTab;
+  if(!['gold','cash','escrow'].includes(tur))return say('Neyi sileyim? "son altın / kasa / emanet / tartım kaydını sil" deyin.');
+  const liste={gold:goldTransactions,cash:cashTransactions,escrow:escrowData}[tur].filter(x=>tur==='cash'||!c||x.customerId===c.id);
+  const r=[...liste].sort((a,b)=>(+b.id.slice(2)||0)-(+a.id.slice(2)||0))[0];if(!r)return say('Silinecek kayıt yok.');switchTab(tur);
+  const kim=customersData.find(x=>x.id===r.customerId)?.name||r.desc;
+  return ask(`Silinecek: ${kim}, ${tur==='gold'?fmtNum(r.amount)+' gr '+r.direction:tur==='cash'?fmtNum(r.amount)+' '+r.account:fmtNum(r.leftGold)+' gr emanet'}`,()=>{if(tur==='gold')goldTransactions=goldTransactions.filter(x=>x!==r);else if(tur==='cash')cashTransactions=cashTransactions.filter(x=>x!==r);else escrowData=escrowData.filter(x=>x!==r);});}
+ // bakiye sorgusu
+ if(c&&!gram&&!para&&has(/bakiye|borcu|alacağı|ne kadar|durum|kontrol/)&&!has(/avans|zimmet|maaş/)){selectedCustomerId=selectedEscrowCustomerId=c.id;switchTab('gold');renderAll();return say(`${c.name} altın bakiyesi: ${fmtNum(getCustomerBalance(c.id))} gr`);}
+ // çalışan
+ const calisanEkle=has(/(çalışan|personel)/)&&has(/ekle|oluştur/);
+ if(!calisanEkle&&has(/avans|borç|zimmet|maaş/)){const e=bulAd(employees,t);switchTab('employees');if(!e)return say('Çalışan adı anlaşılamadı.');const v=has(/zimmet/)?gram||sayi:para||sayi;if(!(v>0))return say('Miktar söyleyin.');
+  const f=has(/zimmet/)?'assignedGold':has(/borç/)?'debt':has(/avans|maaştan/)?'advance':'salary',minus=has(/iade|ödedi|ödeme|düş|geri/);
+  const ad={assignedGold:'zimmet (gr)',debt:'borç',advance:'maaştan alınan',salary:'maaş'}[f],yeni=f==='salary'?v:Math.round((Number(e[f]||0)+(minus?-v:v))*1000)/1000;
+  if(yeni<0)return say('Miktar mevcut tutardan fazla.');return ask(`${e.name} ${ad}: ${fmtNum(e[f])} → ${fmtNum(yeni)}`,()=>{e[f]=yeni;});}
+ const tel=(String(text).match(/0?5\d{2}[\d ]{7,}/)||[''])[0].trim();
+ if(calisanEkle){const name=baslik(isimBul(t));switchTab('employees');if(!name)return say('Çalışanın adını söyleyin.');const role=baslik((t.match(/baş usta|usta|kalfa|çırak/)||[''])[0]);return ask(`Yeni çalışan: ${name} ${role}`,()=>employees.push({id:'emp-'+Date.now(),name,role,status:'Aktif',assignedGold:0,salary:0,advance:0,debt:0}));}
+ // müşteri ekle / hesap aç
+ if(!gram&&!para&&(has(/müşteri.*(ekle|oluştur|kaydet|aç)|(ekle|oluştur).*müşteri|(ismi|adı|isimli|adında).*(olsun|aç|ekle)/)||has(/hesab\S* .*aç|hesab\S* aç|için .*aç/))){switchTab(has(/emanet/)?'escrow':'gold');
+  if(c){selectedCustomerId=selectedEscrowCustomerId=c.id;renderAll();return say(c.name+' hesabı açıldı.');}
+  const name=baslik(isimBul(t.replace(/(?<![a-zçğıöşü])(telefon|numara)\S*/g,'')));if(!name)return say(has(/müşteri|isim|ismi/)?'Müşterinin adını söyleyin: "müşteri ekle Ali Veli".':'Altın hesabı açıldı.');
+  return ask(`Yeni müşteri hesabı: ${name}${tel?', '+tel:''}`,()=>{const id='cu-'+Date.now();customersData.push({id,name,phone:tel});selectedCustomerId=selectedEscrowCustomerId=id;});}
+ // emanet
+ if(has(/emanet|teslim|bırak/)&&(gram||para)){switchTab('escrow');if(!c)return say('Kayıtlı müşteri adı anlaşılamadı.');if(has(/dolar|euro/))return say('Emanette yalnızca gram ve TL tutuluyor.');selectedEscrowCustomerId=c.id;renderEscrowSection();
+  if(has(/teslim|geri|aldı/)&&!has(/bırak|teslim al(?![a-zçğıöşü])/)){const e=[...escrowData].reverse().find(x=>x.customerId===c.id&&x.leftGold-x.takenGold+.001>=gram&&x.leftCash-x.takenCash+.001>=para);if(!e)return say('Kalan emanet bu miktara yetmiyor.');
+   return ask(`${c.name} emanetten teslim: ${fmtNum(gram)} gr, ${fmtTL(para)}`,()=>{(e.takes=e.takes||(e.takenDate?[{date:e.takenDate,gold:e.takenGold,cash:e.takenCash}]:[])).push({date:localDay(),gold:gram,cash:para});e.takenGold+=gram;e.takenCash+=para;e.takenDate=localDay();});}
+  return ask(`${c.name} emanet bırakma: ${fmtNum(gram)} gr, ${fmtTL(para)}`,()=>escrowData.unshift({id:'e-'+Date.now(),customerId:c.id,leftDate:localDay(),leftGold:gram,leftCash:para,takenDate:'',takenGold:0,takenCash:0,note:'Sesli emanet'}));}
+ // altın hesabı
+ if(gram){switchTab('gold');if(out===inn){eksik=t;return say('"giriş" mi "çıkış" mı?');}
+  const yeniAd=c?'':baslik(isimBul(t)),who=c||(yeniAd?{id:'cu-'+Date.now(),name:yeniAd}:customersData.find(x=>x.id===selectedCustomerId));if(!who)return say('Müşteri adı söyleyin.');
+  if(!yeniAd){selectedCustomerId=who.id;renderGoldSection();}
+  const mil=milyem?milyem/1000:({24:.995,22:.916,18:.75,14:.585}[ayar]||1),dir=out?'Çıkış':'Giriş',amount=Math.round(gram*mil*1000)/1000;
+  return ask(`${yeniAd?'YENİ MÜŞTERİ ':''}${who.name}: ${fmtNum(gram)} gr ${milyem?milyem+' milyem ':ayar?ayar+' ayar ':''}${dir} (has ${fmtNum(amount)} gr)`,()=>{if(yeniAd)customersData.push({id:who.id,name:who.name,phone:''});selectedCustomerId=who.id;goldTransactions.unshift({id:'g-'+Date.now(),date:localDay(),customerId:who.id,direction:dir,note:'Sesli işlem'+(mil<1?` (${gram} gr × ${mil})`:''),amount});});}
+ // kasa
+ if(has(/gelir|gider|tahsilat|ödeme|harcama|kasa/)&&(para||sayi)>0){switchTab('cash');const v=para||sayi,gider=has(/gider|ödeme|harcama|kasadan/),acc=has(/altın|gram/)?'ALTIN':has(/dolar/)?'USD':has(/euro/)?'EUR':'TL';
+  const desc=baslik(t.replace(/\d[\d.,]*|gelir\S*|gider\S*|kasa\S*|(?<![a-zçğıöşü])(lira|tl|dolar|euro|ekle|yaz|kaydet)(?![a-zçğıöşü])/g,'').replace(/\s+/g,' ').trim())||(gider?'Gider':'Gelir');
+  return ask(`${gider?'Gider':'Gelir'}: ${fmtNum(v)} ${acc}, ${desc}`,()=>cashTransactions.unshift({id:'c-'+Date.now(),date:localDay(),desc,category:gider?'Gider':'Gelir',account:acc,amount:gider?-v:v}));}
+ if(has(/yeni (işlem|kayıt)/)){const k=has(/emanet/)?'escrow':has(/kasa|para/)?'cash':has(/altın/)?'gold':currentTab==='cash'||currentTab==='escrow'?currentTab:'gold';switchTab(k);openActionModal(k);return say('Kayıt penceresi açıldı.');}
+ // sekme / seçim
+ const tab=[['emanet','escrow'],['altın','gold'],['para','cash'],['kasa','cash'],['çalışan','employees'],['personel','employees'],['ekip','employees'],['cihaz','bluetooth'],['bluetooth','bluetooth']].find(([k])=>t.includes(k));
+ if(c){selectedCustomerId=selectedEscrowCustomerId=c.id;}
+ if(tab){switchTab(tab[1]);renderAll();return say(TAB_TITLES[tab[1]][0]+' açıldı.');}
+ if(c){renderAll();return say(c.name+' seçildi.');}
+ say(`Anlaşılmadı: "${text}". "yardım" deyin.`);
+}
+function renderDaily(){const inp=document.getElementById('daily-date'),box=document.getElementById('daily-body');if(!inp||!box)return;
+ if(!inp.value)inp.value=localDay();const g=inp.value,tr=formatDateTR(g),ad=id=>customersData.find(c=>c.id===id)?.name||'-';
+ const altin=goldTransactions.filter(t=>t.date===g),kasa=cashTransactions.filter(t=>t.date===g),tarti=scaleLogs.filter(l=>String(l.datetime).split(' ')[0].split('.').map(x=>x.padStart(2,'0')).reverse().join('-')===g);
+ const emanet=[];escrowData.forEach(e=>{if(e.leftDate===g)emanet.push([ad(e.customerId),'Bırakıldı',e.leftGold,e.leftCash,e.note]);
+  (e.takes||(e.takenDate?[{date:e.takenDate,gold:e.takenGold,cash:e.takenCash}]:[])).filter(x=>x.date===g).forEach(x=>emanet.push([ad(e.customerId),'Teslim edildi',x.gold,x.cash,e.note]));});
+ const tablo=(baslik,basliklar,satirlar)=>`<div class="bg-obsidian-800 rounded-2xl border border-obsidian-700 overflow-hidden"><h4 class="p-4 font-semibold text-gold-300">${baslik} (${satirlar.length})</h4><div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead><tr class="text-gray-400 uppercase bg-obsidian-900/70">${basliklar.map(h=>`<th class="px-4 py-2">${h}</th>`).join('')}</tr></thead><tbody class="divide-y divide-obsidian-700/60">${satirlar.length?satirlar.map(r=>`<tr>${r.map(x=>`<td class="px-4 py-2 text-gray-200">${x}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${basliklar.length}" class="px-4 py-3 text-gray-500">Bu gün kayıt yok.</td></tr>`}</tbody></table></div></div>`;
+ const top=(a,y)=>a.filter(t=>t.direction===y).reduce((x,t)=>x+Number(t.amount),0);
+ const para=['TL','USD','EUR','ALTIN'].map(h=>{const n=kasa.filter(t=>t.account===h).reduce((a,t)=>a+Number(t.amount),0);return `${h}: ${fmtNum(n)}`;}).join(' · ');
+ const ozet=customersData.map(c=>{const a=altin.filter(t=>t.customerId===c.id);if(!a.length)return null;
+  const bak=goldTransactions.filter(t=>t.customerId===c.id&&t.date<=g).reduce((x,t)=>x+isaretli(t),0);
+  return [c.name,fmtNum(top(a,'Giriş'))+' gr',fmtNum(top(a,'Çıkış'))+' gr',fmtNum(bak)+' gr'];}).filter(Boolean);
+ box.innerHTML=`<div class="bg-obsidian-800 rounded-2xl p-4 gold-border-gradient text-sm"><p class="font-bold text-white">${tr} dökümü</p><p class="text-gray-300 mt-1">Altın giriş: ${fmtNum(top(altin,'Giriş'))} gr has · çıkış: ${fmtNum(top(altin,'Çıkış'))} gr has</p><p class="text-gray-300">Kasa net: ${para}</p></div>`
+ +tablo('Müşteri özeti',['Müşteri','Giriş (has)','Çıkış (has)','Gün sonu bakiye'],ozet)
+ +tablo('Altın hareketleri',['Tarih','Müşteri','İşlem','Gram','Milyem','Has gr','TL','Not'],altin.map(t=>{const b=satirBilgi(t);return [tr,ad(t.customerId),t.direction,fmtNum(b.gram),b.milyem,fmtNum(t.amount),fmtTL(t.amount*b.kur),t.note||'-'];}))
+ +tablo('Kasa hareketleri',['Tarih','Açıklama','Tür','Hesap','Tutar'],kasa.map(t=>[tr,t.desc,t.category,t.account,fmtNum(t.amount)]))
+ +tablo('Emanet hareketleri',['Tarih','Müşteri','İşlem','Altın (gr)','Para (TL)','Not'],emanet.map(r=>[tr,r[0],r[1],fmtNum(r[2]),fmtTL(r[3]),r[4]||'-']))
+ +tablo('Tartımlar',['Tarih / saat','Müşteri','İşlem','Ayar','Gram','Not'],tarti.map(l=>[l.datetime,l.customer,l.direction,l.karat,fmtNum(l.weight),l.note||'-']));}
+function gunKaydir(n){const i=document.getElementById('daily-date'),d=new Date((i.value||localDay())+'T12:00:00');d.setDate(d.getDate()+n);i.value=d.toISOString().slice(0,10);renderDaily();}
+// ---- hatalı duyulan / yazılan kelimeler ----
+const YANLIS={};
+'milyem:milye milyen milyam milyan mileym milim milyeme miliyem milyemi milyon_;giriş:griş giris girş girişi̇ gİriş geriş;çıkış:cikis çıkıs çikiş çıkşı çıkiş cıkış;gram:grm garam gıram graam grem;ayar:ayer ayarr eyar;kaydet:kaydett kayıtet kaydedin kaydettir onay;iptal:ipdal iftal iptel;müşteri:mişteri müsteri müşderi muşteri müşteriy;emanet:amanet emenet imanet;tartım:tartin tardım tartem dartım;bakiye:bakiyye bakıye bakaye;sil:siil;kur:kür;çeyrek:çerek çeyrak ceyrek;bilezik:bilezig belezik;zimmet:zimet zımmet;avans:avanz afans;maaş:maas maş;yedek:yedeg;tl:tele teele;dolar:dollar dolâr;euro:avro yuro öro'.split(';').forEach(g=>{const [d,l]=g.split(':');l.split(' ').filter(x=>!x.endsWith('_')).forEach(x=>YANLIS[x]=d);});
+'birinci ikinci üçüncü dördüncü beşinci altıncı yedinci sekizinci dokuzuncu onuncu'.split(' ').forEach((x,i)=>YANLIS[x]=(i+1)+' numaralı');
+const SOZLUK='giriş çıkış gram milyem ayar kaydet iptal müşteri emanet tartım terazi bakiye altın çeyrek dolar çalışan personel zimmet avans borç maaş yedek kurtar güncelle yenile teslim bırak gelir gider tahsilat ödeme harcama günlük döküm yazdır tarih değiştir düzelt kontrol telefon durum görev cihaz bluetooth hesap toplam listele yardım komutlar oran önceki sonraki gramını milyemini ayarını tarihini notunu tutarını'.split(' ');
+const sade=s=>s.replace(/[çğıöşüâ]/g,h=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',â:'a'}[h]));
+function mesafe(a,b){if(Math.abs(a.length-b.length)>1)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const s=[i];for(let j=1;j<=b.length;j++)s[j]=Math.min(p[j]+1,s[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=s;}return p[b.length];}
+function duzelt(t){const adlar=[...customersData,...employees].flatMap(x=>kucuk(x.name).split(' ')),ekleme=/ekle|ismi|isim|adı/.test(t);
+ return t.split(/\s+/).map(w=>{if(!w||/\d/.test(w))return w;if(Object.hasOwn(YANLIS,w))return YANLIS[w];
+  if(SOZLUK.includes(w)||adlar.some(a=>new RegExp('^'+a.replace(/\W/g,m=>m)+EK+'$').test(w)))return w;
+  if(w.length>=4){const d=SOZLUK.find(s=>sade(s)===sade(w));if(d)return d;}
+  if(w.length>=5){if(!ekleme){const n=adlar.find(a=>a.length>=5&&a[0]===w[0]&&mesafe(a,w)===1);if(n)return n;}const d=SOZLUK.find(s=>s.length>=5&&s[0]===w[0]&&mesafe(s,w)===1);if(d)return d;}
+  return w;}).join(' ');}
+// ---- ek komutlar ----
+let oncekiDurum=null;
+function komutListesi(){document.getElementById('modal-title').textContent='Sesli komut listesi';
+ const L={'Genel':['kaydet / iptal','son işlemi geri al','dinlemeyi kapat','yedek al · klasöre yedek','yukarı / aşağı kaydır','örnek verileri sil'],
+ 'Farklı söyleyişler':['Ahmet 5 gram getirdi','Nehir 10 gram götürdü','herkesin bakiyesi','Zeynep ne kadar altını var','gün sonu raporu','fiyatları tazele','gram altın kaç para','verileri yedekle','en son kaydı kaldır','boş ver · olmadı · tamamdır'],
+ 'Sekmeler':['altın · para · emanet · çalışanlar · kur · cihazlar · günlük hareketler'],
+ 'Altın':['Nehir 25 gram giriş 916 milyem','son kaydın gramını 30 yap','2 numaralı kaydın milyemini 750 yap','son kaydın ayarını 18 yap','son kaydın has kurunu 6000 yap','son kaydın tutarını 50000 yap','Nehir bakiyesini 100 yap','son kaydı çıkış yap','son kaydın notuna bilezik teslimi','son kaydın müşterisini Ahmet yap','son kaydın tarihini dün yap','son altın kaydını sil'],
+ 'Müşteri':['müşteri ekle Ali Veli','Ahmet adını Ahmet Kaya yap','Ahmet ismini Mehmet olarak değiştir','Ahmet telefonunu 0532 111 22 33 yap','Ahmet telefonu ne','müşterileri listele','Ahmet müşterisini sil'],
+ 'Para':['kasaya 5000 lira gelir','elektrik 750 lira gider','kasada ne kadar var','son kasa kaydının tutarını 900 yap','son kasa kaydının açıklamasını kira yap','son kasa kaydını sil'],
+ 'Emanet':['Ahmet emanet 10 gram bırak','Ahmet emanet 5 gram teslim','Ahmet emanet durumu','son emanet kaydını sil'],
+ 'Çalışan':['çalışan ekle Ali Can kalfa','Burak avans 2000','Burak zimmet 10 gram','Burak izinli yap','Burak görevini usta yap','Burak çalışanını sil','toplam zimmet'],
+ 'Kur ve fire':['kurları güncelle','has kuru 6000','has kuru ne','10 gram 22 ayar çevir','fire 100 gram 22 ayar yüzde 2'],
+ 'Tartım ve cihaz':['tartım 12 gram Nehir giriş','tartım kontrol','son tartımın gramını 15 yap','son tartımın müşterisini Ahmet yap','son tartımın tarihini 5 aralık saat 14 30 yap','son tartımı sil','örnek cihaz ekle','yazıcıyı bağla / kes'],
+ 'Günlük':['günlük hareketler','23 aralık dökümü','önceki gün · sonraki gün','yazdır']};
+ document.getElementById('modal-body').innerHTML='<div style="max-height:65vh;overflow:auto">'+Object.entries(L).map(([k,v])=>`<p class="text-gold-300 font-bold mt-3">${k}</p>${v.map(x=>`<p class="text-xs text-gray-300">“${x}”</p>`).join('')}`).join('')+'</div>';
+ const m=document.getElementById('action-modal');m.classList.remove('hidden');m.classList.add('flex');}
+function ekKomut(t,raw,c){const has=re=>re.test(t),say=m=>{voiceStatus(m);return true;},onay=(m,f)=>{ask(m,f);return true;};
+ const degis=has(/ yap$| olsun$|değiştir|düzelt|güncelle|yaz$|ekle/),e=bulAd(employees,t);
+ const sira_no=+(t.match(/(\d+) numaralı/)||[])[1]||1;
+ const deger=t.replace(/\d+ numaralı/,'').replace(/(24|22|18|14) ayar(?=.*\d)/,'').match(/\d+(?:,\d+)?/g)?.pop();
+ const metin=re=>(String(raw).match(re)?.[1]||'').replace(/\s+(yap|olsun|ekle|yaz)[.!]?$/i,'').trim();
+ if(has(/yardım|komutlar|komut listesi|neler diyebilirim/)){komutListesi();return say('Komut listesi açıldı.');}
+ if(has(/geri al/)){if(!oncekiDurum)return say('Geri alınacak işlem yok.');return onay('Son onaylanan işlem geri alınacak',()=>{localStorage.setItem(STORAGE_KEY,oncekiDurum);loadStateFromStorage();});}
+ if(has(/örnek (verileri|kayıtları) (sil|temizle)/)){clearSamples();return true;}
+ if(has(/klasöre yedek/)){saveBackupToDesktopFolder();return say('Klasör açılmazsa "Klasöre Yedek" düğmesine dokunun.');}
+ if(has(/(aşağı|yukarı) (kaydır|in|çık)/)){window.scrollBy({top:has(/aşağı/)?500:-500,behavior:'smooth'});return true;}
+ if(has(/yazdır|pdf/)){window.print();return true;}
+ if(has(/(önceki|sonraki) gün/)){switchTab('daily');gunKaydir(has(/önceki/)?-1:1);return say(formatDateTR(document.getElementById('daily-date').value)+' dökümü.');}
+ if(has(/(^| )fire( |$)/)){switchTab('gold');const set=(i,v)=>document.getElementById(i).value=v,w=miktar(t,'gram'),a=(t.match(/(24|22|18|14) ayar/)||[])[1],o=t.match(/(?:yüzde|oran\S*) (\d+(?:,\d+)?)/);
+  if(w)set('fire-weight',w);if(a)set('fire-karat',{24:'0.995',22:'0.916',18:'0.750',14:'0.585'}[a]);if(o)set('fire-rate',num(o[1]));calculateFire();return say('Fire hesabı: net has '+document.getElementById('fire-net-out').textContent);}
+ // cihaz
+ if(has(/örnek (cihaz|terazi) ekle/)){switchTab('bluetooth');addMockBluetoothDevice();return say('Örnek cihaz eklendi.');}
+ if(has(/(yazıcı|cihaz)\S* .*(bağla|kes|sil)/)&&!has(/tara/)){const d=bluetoothDevices.find(x=>has(/yazıcı/)?x.type==='Yazıcı':true);if(!d)return say('Cihaz yok.');switchTab('bluetooth');
+  if(has(/sil/))return onay('Cihaz silinecek: '+d.name,()=>{bluetoothDevices=bluetoothDevices.filter(x=>x!==d);});return onay(d.name+(has(/kes/)?' bağlantısı kesilecek':' bağlı işaretlenecek'),()=>{d.status=has(/kes/)?'Bağlı Değil':'Bağlı';});}
+ // sorular
+ if(has(/(has|altın|dolar|euro|çeyrek) (kuru )?(ne$|kaç|ne kadar)|kur(u|lar)? (ne$|kaç|söyle)/))return say(Object.values(ratesData).map(r=>r.label+' '+fmtTL(r.price)).join(' · '));
+ if(has(/kasa\S* (ne kadar|durum|toplam|kaç)|ne kadar para/))return say(['TL','USD','EUR','ALTIN'].map(h=>h+': '+fmtNum(cashTransactions.filter(x=>x.account===h).reduce((a,x)=>a+Number(x.amount),0))).join(' · '));
+ if(has(/bakiye listesi/))return say(customersData.map(x=>x.name+': '+fmtNum(getCustomerBalance(x.id))+' gr').join(' · '));
+ if(has(/toplam zimmet/))return say('Toplam zimmet '+fmtNum(employees.reduce((a,x)=>a+Number(x.assignedGold),0))+' gr');
+ if(has(/toplam (bakiye|altın)/))return say('Tüm müşteriler net: '+fmtNum(goldTransactions.reduce((a,x)=>a+isaretli(x),0))+' gr');
+ if(has(/müşteri\S* (listele|say|kimler)|kaç müşteri/))return say(customersData.length+' müşteri: '+customersData.map(x=>x.name).join(', '));
+ if(c&&has(/emanet\S* (durum|ne kadar|kaç)/)){const a=escrowData.filter(x=>x.customerId===c.id);selectedEscrowCustomerId=c.id;switchTab('escrow');renderAll();return say(`${c.name} emanet: ${fmtNum(a.reduce((s,x)=>s+x.leftGold-x.takenGold,0))} gr, ${fmtTL(a.reduce((s,x)=>s+x.leftCash-x.takenCash,0))}`);}
+ // çalışan düzenleme
+ if(e&&has(/(çalışan|personel)\S* sil/))return onay('Çalışan silinecek: '+e.name,()=>{employees=employees.filter(x=>x!==e);});
+ if(e&&has(/izinli|aktif/)){switchTab('employees');return onay(`${e.name} durumu: ${has(/izinli/)?'İzinli':'Aktif'}`,()=>{e.status=has(/izinli/)?'İzinli':'Aktif';});}
+ if(e&&has(/görev/)&&has(/usta|kalfa|çırak/)){const r=baslik(t.match(/baş usta|usta|kalfa|çırak/g).pop());switchTab('employees');return onay(`${e.name} görevi: ${r}`,()=>{e.role=r;});}
+ // müşteri düzenleme
+ if(c&&has(/telefon|numarası/)){const tel=(String(raw).match(/0?5\d{2}[\d ]{7,}/)||[''])[0].trim();if(tel)return onay(`${c.name} telefonu: ${tel}`,()=>{c.phone=tel;});return say(`${c.name} telefonu: ${c.phone||'kayıtlı değil'}`);}
+ if(c&&has(/ adını | ismini /)&&degis){const y=baslik(kucuk(metin(/(?:adını|ismini)\s+(.+)/i)));if(y)return onay(`${c.name} → ${y}`,()=>{scaleLogs.forEach(l=>{if(l.customer===c.name)l.customer=y;});c.name=y;});}
+ // tartım düzenleme
+ if(has(/tartım/)&&has(/son|numaralı/)&&degis&&!has(/tarih|saat/)){switchTab('bluetooth');const l=scaleLogs[sira_no-1];if(!l)return say('Tartım kaydı yok.');let f,v;
+  if(has(/müşteri/)&&c){f='customer';v=c.name;}else if(has(/ not/)){f='note';v=metin(/not\S*\s+(.+)/i);}else if(has(/ayar/)){f='karat';const a=(t.match(/(24|22|18|14)/)||[])[1];v=a&&(a==='24'?'24 Ayar (Has)':a+' Ayar');}
+  else if(has(/giriş|çıkış/)){f='direction';v=has(/çıkış/)?'Çıkış':'Giriş';}else if(has(/gram|ağırlık/)){f='weight';v=num(deger);}
+  if(!v)return say('Neyi ne yapayım? gram, ayar, müşteri, giriş/çıkış veya not söyleyin.');return onay(`Tartım ${f==='weight'?'gramı':f==='karat'?'ayarı':''}: ${l[f]} → ${v}`,()=>{l[f]=v;});}
+ // kasa düzenleme
+ if(has(/(kasa|para|gelir|gider)\S* (kayd|kayıt)/)&&degis){switchTab('cash');const k=cashTransactions[sira_no-1];if(!k)return say('Kasa kaydı yok.');
+  if(has(/açıklama| not/)){const v=metin(/(?:açıklama|not)\S*\s+(.+)/i);return v?onay(`Açıklama: ${k.desc} → ${v}`,()=>{k.desc=v;}):say('Yeni açıklamayı söyleyin.');}
+  const v=num(deger);return v>0?onay(`Tutar: ${fmtNum(k.amount)} → ${fmtNum(v)}`,()=>{k.amount=k.category==='Gider'?-v:v;}):say('Yeni tutarı söyleyin.');}
+ // altın satırı düzenleme
+ const bakiye=c&&has(/bakiye/)&&has(/ yap$| olsun$/);
+ if(!has(/emanet|tartım|kasa/)&&(bakiye||has(/(kaydın|kaydı|kaydının|kayıt|satır)\S*( |$)/)&&(degis||has(/ not/)))&&!has(/yeni|sil/)){
+  const id=c&&!has(/müşteri/)?c.id:selectedCustomerId,r=goldTransactions.filter(x=>x.customerId===id).sort(sira).reverse()[sira_no-1];if(!r)return say('Bu müşteride altın kaydı yok.');
+  let f,v;const x=tarihBul(t);
+  if(bakiye){f='bakiye';v=deger;}else if(has(/ not| açıklama/)){f='note';v=metin(/(?:notu|not|açıklama)\S*\s+(.+)/i);}else if(has(/müşteri/)){const y=c;if(y){f='customerId';v=y.id;}}
+  else if(has(/tarih/)){if(x){f='date';v=new Date(x.d.getTime()-x.d.getTimezoneOffset()*60000).toISOString().slice(0,10);}}
+  else if(has(/milyem/)){f='milyem';v=deger;}else if(has(/ayar/)){const a=(t.match(/(24|22|18|14|has)/g)||[]).pop();if(a){f='ayar';v=String(AYAR_MIL[a==='has'?'Has':a]);}}
+  else if(has(/kur/)){f='kur';v=deger;}else if(has(/tutar|tl|lira/)){f='tl';v=deger;}else if(has(/has gram|hasını/)){f='has';v=deger;}else if(has(/gram|miktar/)){f='gram';v=deger;}else if(has(/giriş|çıkış/)){f='direction';v=has(/çıkış/)?'Çıkış':'Giriş';}
+  if(!f||v===undefined||v==='')return say('Neyi ne yapayım? "son kaydın gramını 30 yap" gibi söyleyin.');
+  selectedCustomerId=id;switchTab('gold');renderGoldSection();const ad={bakiye:'bakiye',note:'not',customerId:'müşteri',date:'tarih',milyem:'milyem',ayar:'ayar (milyem)',kur:'has kuru',tl:'TL karşılığı',has:'has gram',gram:'gram',direction:'işlem'}[f];
+  return onay(`${customersData.find(y=>y.id===id).name} ${sira_no}. kayıt, ${ad}: ${f==='customerId'?c.name:v}`,()=>satirDuzenle(r.id,f,v));}
+ return false;}
+function esanlam(t){const H='a-zçğıöşü';t=t.replace(/\s+/g,' ').trim();
+ if(/^(olur|aynen|onaylandı|tamamdır|kayda al|işle|kaydet gitsin|evet doğru|doğrudur|uygun|kaydedelim)$/.test(t))return 'kaydet';
+ if(/^(boş ?ver|olmadı|yanlış( oldu)?|gerek yok|kaydetme|istemiyorum|dur|iptal edelim)$/.test(t))return 'iptal';
+ const d=(a,b)=>{t=t.replace(new RegExp('(?<!['+H+'])(?:'+a+')(?!['+H+'])','g'),b);};
+ d('lütfen|hemen|bir zahmet|acaba|şunu|yav|abi|hadi','');
+ d('ekler misin|ekleyelim|ekleyiver|ekleyebilir misin|ilave et','ekle');d('yapar mısın|yapalım|yapıver|yapabilir misin|olarak ayarla|ayarla|değişsin','yap');
+ d('açar mısın|açalım|açıver','aç');d('siler misin|silelim|siliver|kaldır|uçur','sil');d('gösterir misin|gösterin|görelim','göster');
+ d('tanımla|oluşturalım','oluştur');d('en son|sonuncu','son');
+ d('fiyatları|fiyatlarını|döviz kurlarını','kurları');d('tazele|güncelleyin|güncellesene|güncelleyelim|yenileyin','güncelle');
+ d('(gram )?altın (fiyatı|kaç para)( ne( kadar)?| kaç)?','has kuru ne');
+ d('gün sonu( raporu)?|z raporu|bugün ne(ler)? (oldu|yaptık|yapıldı)|bugünün hareketleri|günün özeti','günlük döküm');d('dünkü','dün döküm');d('yarınki','sonraki gün');
+ d('verileri (yedekle|kaydet)|yedekle','yedek al');
+ d('herkesin bakiyesi|kimde ne kadar (altın )?var|bütün bakiyeler|tüm bakiyeler','bakiye listesi');
+ d('ne kadar altını var|kaç gramı (var|kaldı)|hesabı ne (durumda|kadar)|hesap durumu|ne kadar borcu var|borcu kaç','bakiye');
+ d('usta listesi|ustalar|elemanlar','çalışanlar');d('eleman|işçi','çalışan');
+ d('gramlık','gram');d('ayarlık','ayar');d('yirmi dörtlük','24 ayar');d('yirmi ikilik','22 ayar');d('on sekizlik','18 ayar');d('on dörtlük','14 ayar');
+ if(!/emanet/.test(t)){
+  if(/lira|(?<![a-z])tl|dolar|euro/.test(t)){d('sattım|sattık|tahsil ettim|tahsil ettik','gelir');d('harcadım|harcadık|ödedim|ödedik','gider');}
+  d('yatırdı|getirdi|teslim aldım|teslim aldık|bize verdi|içeri girdi','giriş');d('götürdü|çekti|teslim ettim|teslim ettik|sattım|sattık|aldı','çıkış');}
+ return t.trim();}
+function toggleVoiceCommand(){
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition,label=document.getElementById('voice-btn-text');
+ if(!R)return voiceStatus('Bu tarayıcıda ses tanıma yok. Chrome veya Edge kullanın; komutu aşağıya yazabilirsiniz.');
+ if(isListening){isListening=false;label.textContent='Sesli Komut';document.getElementById('voice-btn').classList.remove('ring-2','ring-rose-500');recognition.abort();return voiceStatus('Dinleme kapatıldı.');}
+ const r=recognition=new R();r.lang='tr-TR';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+ let ilk=true;const stop=msg=>{isListening=false;document.getElementById('voice-btn').classList.remove('ring-2','ring-rose-500');label.textContent='Sesli Komut';voiceStatus(msg);};
+ r.onstart=()=>{label.textContent='Dinliyor...';document.getElementById('voice-btn').classList.add('ring-2','ring-rose-500');if(ilk&&!pending)voiceStatus('Dinliyorum. "yardım" diyebilirsiniz.');ilk=false;};
+ r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i][0].transcript.trim();if(!e.results[i].isFinal){if(!pending)voiceStatus('Duyuyorum: '+x);continue;}if(x===sonSes[0]&&Date.now()-sonSes[1]<1500)continue;sonSes=[x,Date.now()];try{handleVoiceCommand(x);}catch(x){voiceStatus('Komut hatası: '+x.message);}}};
+ r.onerror=e=>{const msg={'not-allowed':'Mikrofon izni verilmedi. Dosyayı indirip Chrome\'da açın ve adres çubuğundan mikrofona izin verin.','service-not-allowed':'Tarayıcı ses tanımaya izin vermiyor. Chrome veya Edge kullanın.','audio-capture':'Mikrofon bulunamadı.','network':'Ses tanıma için internet bağlantısı gerekli.'}[e.error];if(msg)stop(msg);};
+ r.onend=()=>{if(isListening&&r===recognition)setTimeout(()=>{if(isListening&&r===recognition){try{r.start();}catch(_){}}},300);};
+ isListening=true;try{r.start();}catch(x){stop('Mikrofon başlatılamadı: '+x.message);}
+}
+
+// ==================== BAŞLATMA ====================
+        function formModal(title,fields,onSave){document.getElementById('modal-title').textContent=title;const body=document.getElementById('modal-body');
+body.innerHTML=fields.map(([id,label,val])=>`<label class="block text-xs text-gray-400">${label}<input id="f-${id}" class="w-full mt-1 bg-obsidian-900 border border-obsidian-600 rounded-xl px-3.5 py-2.5 text-sm text-white"></label>`).join('')+'<button class="w-full py-2.5 rounded-xl bg-gold-500 text-obsidian-950 font-bold text-sm">Kaydet</button>';
+fields.forEach(([id,,val])=>document.getElementById('f-'+id).value=val??'');
+body.querySelector('button').onclick=()=>{const v={};fields.forEach(([id])=>v[id]=document.getElementById('f-'+id).value.trim());const err=onSave(v);if(err)return showToast(err);saveStateToStorage();renderAll();closeActionModal();};
+const m=document.getElementById('action-modal');m.classList.remove('hidden');m.classList.add('flex');}
+function musteriAdDegistir(c,ad,telefon){
+  if(customersData.some(x=>x!==c&&kucuk(x.name)===kucuk(ad)))return 'Bu isimde başka bir müşteri var.';
+  scaleLogs.forEach(l=>{if(l.customer===c.name)l.customer=ad;});c.name=ad;if(telefon!==undefined)c.phone=telefon;}
+function musteriDuzenle(id){const c=customersData.find(x=>x.id===id)||customersData[0];if(!c)return showToast('Müşteri yok.');
+  formModal('Müşteriyi düzenle',[['name','Ad',c.name],['phone','Telefon',c.phone]],v=>v.name?musteriAdDegistir(c,v.name,v.phone):'Ad girin.');}
+function addCustomer(){formModal('Yeni müşteri',[['name','Ad'],['phone','Telefon']],v=>{if(!v.name)return 'Ad girin.';if(customersData.some(c=>c.name.toLocaleLowerCase('tr-TR')===v.name.toLocaleLowerCase('tr-TR')))return 'Bu müşteri zaten var.';const id='cu-'+Date.now();customersData.push({id,...v});selectedCustomerId=selectedEscrowCustomerId=id;});}
+function editEmployee(id){const e=employees.find(x=>x.id===id)||{};formModal(id?'Çalışanı düzenle':'Yeni çalışan',[['name','Ad',e.name],['role','Görev',e.role],['status','Durum',e.status||'Aktif'],['assignedGold','Zimmetli altın (gr)',String(e.assignedGold||0).replace('.',',')],['salary','Maaş (TL)',e.salary||0],['advance','Maaştan alınan (TL)',e.advance||0],['debt','Borç (TL)',e.debt||0]],v=>{if(!v.name)return 'Ad girin.';for(const k of ['assignedGold','salary','advance','debt']){v[k]=num(v[k]||'0');if(!(v[k]>=0))return 'Sayıları kontrol edin.';}if(id)Object.assign(e,v);else employees.push({id:'emp-'+Date.now(),...v});});}
+function addEscrow(id){const e=escrowData.find(x=>x.id===id);formModal('Emanet teslim al',[['gold','Altın (gr)',0],['cash','Para (TL)',0]],v=>{const g=num(v.gold||'0'),c=num(v.cash||'0');if(!(g>=0&&c>=0&&g+c>0))return 'Miktar geçersiz.';(e.gives=e.gives||[]).push({date:localDay(),gold:g,cash:c});e.leftGold=Number(e.leftGold)+g;e.leftCash=Number(e.leftCash)+c;});}
+function takeEscrow(id){const e=escrowData.find(x=>x.id===id),lg=e.leftGold-e.takenGold,lc=e.leftCash-e.takenCash;formModal('Emanetten teslim',[['gold',`Altın (kalan ${fmtNum(lg)} gr)`,0],['cash',`Para (kalan ${fmtTL(lc)})`,0]],v=>{const g=num(v.gold||'0'),c=num(v.cash||'0');if(!(g>=0&&c>=0&&g+c>0)||g>lg+.001||c>lc+.001)return 'Miktar kalandan fazla veya geçersiz.';(e.takes=e.takes||(e.takenDate?[{date:e.takenDate,gold:e.takenGold,cash:e.takenCash}]:[])).push({date:localDay(),gold:g,cash:c});e.takenGold+=g;e.takenCash+=c;e.takenDate=localDay();});}
+function editRates(){formModal('Elle kur (TL)',Object.entries(ratesData).map(([k,r])=>[k,r.label,String(r.price).replace('.',',')]),v=>{const keys=Object.keys(ratesData);if(keys.some(k=>!(num(v[k])>0)))return 'Kurları kontrol edin.';keys.forEach(k=>Object.assign(ratesData[k],{price:num(v[k]),buy:0,change:0}));lockRates();});}
+function lockRates(){manualRates=true;localStorage.setItem('elle_kur','1');ratesAt=nowDateTimeTR()+' (elle)';kurDurumu();}
+
+function clearSamples(){if(!confirm('Örnek müşteri, hareket ve çalışanlar silinsin mi? Kendi eklediğiniz kayıtlar kalır; örnek müşterilere girdiğiniz kayıtlar da silinir.'))return;
+const sample=/^(g|c|e|sc|bt)-\d{1,2}$|^emp-\d$/,ids=['nehir','ahmet','zeynep','mehmet'],names=customersData.filter(c=>ids.includes(c.id)).map(c=>c.name),keep=x=>!sample.test(x.id)&&!ids.includes(x.customerId);
+goldTransactions=goldTransactions.filter(keep);cashTransactions=cashTransactions.filter(keep);escrowData=escrowData.filter(keep);employees=employees.filter(keep);bluetoothDevices=bluetoothDevices.filter(keep);scaleLogs=scaleLogs.filter(x=>keep(x)&&!names.includes(x.customer));
+customersData=customersData.filter(c=>!ids.includes(c.id));selectedCustomerId=selectedEscrowCustomerId=customersData[0]?.id||'';saveStateToStorage();renderAll();}
+function renderAll() {
+            renderDaily();
+            renderGoldSection();
+            renderCashTable();
+            renderEscrowSection();
+            renderEmployees();
+            renderRates();
+            renderBluetoothDevices();
+            renderScaleLogs();
+            calculateFire();
+            ensureRetentionMetadata();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.onload = function () {
+            loadStateFromStorage();
+            renderAll();
+            simulateRateUpdate(false);
+otoYedekPlanla();
+ setInterval(() => simulateRateUpdate(false), 60000);
+ window.addEventListener('online', () => simulateRateUpdate(false));
+ document.addEventListener('visibilitychange', () => { if (!document.hidden) simulateRateUpdate(false); });
+        };
+    </script>
+<style>
+html:not(.acik) body>*:not(#kapi){display:none!important}
+html.aydinlik{filter:invert(1) hue-rotate(180deg);background:#09090b}
+#kapi,#ayarlar{position:fixed;inset:0;z-index:100;display:flex;overflow:auto;padding:16px;background:#09090b}
+#ayarlar{background:rgba(0,0,0,.75)}
+.acik #kapi,#ayarlar[hidden]{display:none}
+.kutu{margin:auto;width:100%;max-width:380px;background:#17171d;border:1px solid #32323f;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.kutu input:not([type=checkbox]),.kutu select{width:100%;background:#101014;border:1px solid #32323f;border-radius:10px;padding:10px;color:#fff}
+.kutu button{border-radius:10px;padding:10px;background:#d4af37;color:#09090b;font-weight:700}
+.kutu button.ikincil{background:#23232c;color:#e5e7eb}
+.kutu h2,.kutu h3{color:#f5d061;font-weight:700}
+.kutu h3{border-top:1px solid #32323f;padding-top:10px}
+.kutu p{color:#fca5a5;font-size:12px}
+</style>
+<div id="kapi"><div class="kutu" id="kapi-kutu"></div></div>
+<div id="ayarlar" hidden><div class="kutu">
+<h2>Ayarlar</h2>
+<h3>Profil</h3>
+<input id="a-ad" placeholder="Ad soyad"><input id="a-mail" type="email" placeholder="Google e-posta">
+<button onclick="profilKaydet()">Profili kaydet</button>
+<h3>Şifre</h3>
+<input id="a-eski" type="password" placeholder="Mevcut şifre"><input id="a-yeni" type="password" placeholder="Yeni şifre (en az 6 karakter)">
+<button onclick="sifreDegistir()">Şifreyi değiştir</button>
+<label><input type="checkbox" id="a-oto" onchange="uyeGuncelle({oto:this.checked})"> Bu cihazda otomatik giriş</label>
+<h3>Tema</h3>
+<select id="a-tema" onchange="temaSec(this.value)"><option value="karanlik">Karanlık</option><option value="aydinlik">Aydınlık</option></select>
+<h3>Sesli komut ekleme</h3>
+<input id="a-soz" placeholder="Söyleyeceğiniz söz (ör. kapanış)"><input id="a-komut" placeholder="Yapılacak komut (ör. yedek al)">
+<button onclick="komutEkle()">Komut ekle</button>
+<div id="a-liste"></div>
+<h3>Cihazlar arası eşitleme</h3>
+<button onclick="googleBagla()">Google Drive ile eşitle</button>
+<p id="a-drive"></p>
+<p id="a-mesaj"></p>
+<button class="ikincil" onclick="cikisYap()">Çıkış yap</button>
+<button class="ikincil" onclick="document.getElementById('ayarlar').hidden=true">Kapat</button>
+</div></div>
+<script>
+// Google Cloud Console'dan alınan OAuth istemci kimliği buraya yazılır (yalnızca http/https adresinde çalışır)
+const GOOGLE_CLIENT_ID='';
+const driveAcik=()=>!!GOOGLE_CLIENT_ID&&location.protocol.startsWith('http');
+const UYE='altin_atolye_uye',KOMUT='altin_atolye_komut';
+const el=id=>document.getElementById(id);
+const uye=()=>JSON.parse(localStorage.getItem(UYE)||'null');
+const uyeGuncelle=d=>localStorage.setItem(UYE,JSON.stringify({...uye(),...d}));
+const komutlar=()=>JSON.parse(localStorage.getItem(KOMUT)||'[]');
+async function ozet(sifre,tuz){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(sifre),'PBKDF2',false,['deriveBits']);
+  const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(tuz),iterations:150000,hash:'SHA-256'},k,256);
+  return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');}
+const yeniTuz=()=>Array.from(crypto.getRandomValues(new Uint8Array(16))).join('-');
+const iceri=()=>document.documentElement.classList.add('acik');
+function temaSec(t){localStorage.setItem('altin_atolye_tema',t);document.documentElement.classList.toggle('aydinlik',t==='aydinlik');}
+function kapiCiz(){
+  const u=uye(),k=el('kapi-kutu');
+  if(u){k.innerHTML=`<h2>NGold Giriş</h2><input id="g-sifre" type="password" placeholder="Şifre"><label><input type="checkbox" id="g-oto"> Otomatik giriş yap</label><button id="g-btn">Giriş yap</button><button class="ikincil" id="g-unut">Şifremi unuttum</button><p id="g-mesaj"></p>`;
+    el('g-btn').onclick=async()=>{if(await ozet(el('g-sifre').value,u.tuz)!==u.ozet)return el('g-mesaj').textContent='Şifre yanlış.';uyeGuncelle({oto:el('g-oto').checked});el('g-sifre').value='';iceri();if(driveAcik())googleBagla();};
+    el('g-sifre').onkeydown=e=>{if(e.key==='Enter')el('g-btn').click();};
+    el('g-unut').onclick=()=>{if(driveAcik())return googleBagla(async()=>{const y=prompt('Yeni şifre (en az 6 karakter)');if(!y||y.length<6)return;const tuz=yeniTuz();uyeGuncelle({tuz,ozet:await ozet(y,tuz)});el('g-mesaj').textContent='Şifre yenilendi.';});const m=prompt('Üye olurken kullandığınız e-postayı yazın. Kayıtlarınız silinmez, yeniden üye olursunuz.');if(m&&m.trim().toLowerCase()===u.mail.toLowerCase()){localStorage.removeItem(UYE);kapiCiz();}};
+    return;}
+  k.innerHTML=`<h2>Üye ol</h2><div id="google-btn"></div><input id="u-ad" placeholder="Ad soyad"><input id="u-mail" type="email" placeholder="Google e-posta adresiniz"><input id="u-s1" type="password" placeholder="Şifre (en az 6 karakter)"><input id="u-s2" type="password" placeholder="Şifre tekrar"><label><input type="checkbox" id="u-oto"> Otomatik giriş yap</label><button id="u-btn">Üye ol</button><p id="u-mesaj"></p>`;
+  let dogrulandi=false;
+  const zorunlu=driveAcik();
+  if(zorunlu){el('u-mail').readOnly=true;const g=document.createElement('button');g.textContent='Google hesabıyla devam et';el('google-btn').appendChild(g);
+    g.onclick=()=>googleBagla(async p=>{el('u-ad').value=p.name||'';el('u-mail').value=p.email;dogrulandi=true;
+      // Bu hesapla daha önce üye olunduysa kayıtları Drive'dan getir
+      const d=await driveOku();if(d?.veri?.uye)uygula(d);},m=>el('u-mesaj').textContent=m);}
+  el('u-btn').onclick=async()=>{const ad=el('u-ad').value.trim(),mail=el('u-mail').value.trim(),s=el('u-s1').value,h=m=>el('u-mesaj').textContent=m;
+    if(zorunlu&&!dogrulandi)return h('Önce Google hesabınızla doğrulayın.');
+    if(!ad||!/^\S+@\S+\.\S+$/.test(mail))return h('Ad ve e-posta girin.');
+    if(s.length<6||s!==el('u-s2').value)return h('Şifreler aynı ve en az 6 karakter olmalı.');
+    const tuz=yeniTuz();localStorage.setItem(UYE,JSON.stringify({ad,mail,tuz,ozet:await ozet(s,tuz),oto:el('u-oto').checked}));iceri();kapiCiz();};
+}
+function ayarlariAc(){const u=uye();el('a-ad').value=u.ad;el('a-mail').value=u.mail;el('a-mail').readOnly=driveAcik();el('a-oto').checked=!!u.oto;el('a-tema').value=localStorage.getItem('altin_atolye_tema')||'karanlik';el('a-mesaj').textContent='';komutCiz();el('ayarlar').hidden=false;}
+const bildir=m=>el('a-mesaj').textContent=m;
+function profilKaydet(){const ad=el('a-ad').value.trim(),mail=el('a-mail').value.trim();if(!ad||!/^\S+@\S+\.\S+$/.test(mail))return bildir('Ad ve e-posta girin.');uyeGuncelle({ad,mail});bildir('Profil kaydedildi.');}
+async function sifreDegistir(){const u=uye(),y=el('a-yeni').value;if(await ozet(el('a-eski').value,u.tuz)!==u.ozet)return bildir('Mevcut şifre yanlış.');if(y.length<6)return bildir('Yeni şifre en az 6 karakter olmalı.');const tuz=yeniTuz();uyeGuncelle({tuz,ozet:await ozet(y,tuz)});el('a-eski').value=el('a-yeni').value='';bildir('Şifre değiştirildi.');}
+function komutCiz(){const L=el('a-liste');L.textContent='';komutlar().forEach((k,i)=>{const b=document.createElement('button');b.className='ikincil';b.style.cssText='width:100%;margin-bottom:6px';b.textContent=`“${k.soz}” → ${k.komut}  (sil)`;b.onclick=()=>{const l=komutlar();l.splice(i,1);localStorage.setItem(KOMUT,JSON.stringify(l));komutCiz();};L.appendChild(b);});}
+function komutEkle(){const soz=el('a-soz').value.trim(),komut=el('a-komut').value.trim();if(!soz||!komut)return bildir('İki alanı da doldurun.');localStorage.setItem(KOMUT,JSON.stringify([...komutlar().filter(k=>kucuk(k.soz)!==kucuk(soz)),{soz,komut}]));el('a-soz').value=el('a-komut').value='';komutCiz();bildir('Komut eklendi.');}
+function cikisYap(){uyeGuncelle({oto:false});location.reload();}
+temaSec(localStorage.getItem('altin_atolye_tema')||'karanlik');
+kapiCiz();if(uye()?.oto)iceri();
+</script>
+<script>
+let jeton='',jetonSon=0,esitleniyor=false;
+if(driveAcik()){const g=document.createElement('script');g.src='https://accounts.google.com/gsi/client';document.head.appendChild(g);}
+const durum=m=>{el('a-drive').textContent=m;};
+function googleBagla(sonra,hata=m=>showToast(m)){
+  if(!driveAcik())return hata('Eşitleme için istemci kimliği ve https adresi gerekli.');
+  if(!window.google?.accounts)return hata('Google henüz yüklenmedi, tekrar deneyin.');
+  google.accounts.oauth2.initTokenClient({client_id:GOOGLE_CLIENT_ID,scope:'openid email profile https://www.googleapis.com/auth/drive.appdata',
+    error_callback:()=>hata('Google penceresi açılamadı veya kapatıldı.'),
+    callback:async r=>{try{
+      if(!r.access_token||!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata'))return hata('Drive iznini onaylamanız gerekiyor.');
+      jeton=r.access_token;jetonSon=Date.now()+(r.expires_in-60)*1000;
+      const p=await (await api('https://www.googleapis.com/oauth2/v3/userinfo')).json();
+      if(!p.email_verified||(uye()&&uye().mail.toLowerCase()!==p.email.toLowerCase())){jeton='';return hata('Üye olduğunuz Google hesabını seçin.');}
+      if(sonra)await sonra(p);if(uye())await esitle();
+    }catch(_){hata('Google Drive’a ulaşılamadı.');}}}).requestAccessToken({prompt:''});
+}
+async function api(url,ayar={}){const r=await fetch(url,{...ayar,headers:{Authorization:'Bearer '+jeton,...ayar.headers}});if(!r.ok)throw new Error(r.status);return r;}
+const DRIVE='https://www.googleapis.com/drive/v3/files';
+async function driveOku(){
+  const f=(await (await api(DRIVE+"?spaces=appDataFolder&fields=files(id,modifiedTime)&q=name='altin-atolye.json'")).json()).files[0];
+  if(!f)return null;let veri=null;try{veri=JSON.parse(await (await api(`${DRIVE}/${f.id}?alt=media`)).text());}catch(e){if(!(e instanceof SyntaxError))throw e;}
+  return {...f,veri};
+}
+const izim=()=>{const u=uye()||{};return veriIzi()+'|'+u.ad+'|'+u.ozet+'|'+(localStorage.getItem(KOMUT)||'');};
+function uygula(d){
+  const v=d.veri;if(!validState(v.kayit))throw new Error('bozuk');
+  const eski=localStorage.getItem(STORAGE_KEY);if(eski)localStorage.setItem(STORAGE_KEY+'_pre_recovery',eski);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(clean(v.kayit)));
+  localStorage.setItem(UYE,JSON.stringify({...v.uye,oto:!!uye()?.oto}));localStorage.setItem(KOMUT,JSON.stringify(v.komut||[]));
+  localStorage.setItem('drive_surum',d.modifiedTime);localStorage.setItem('drive_iz','yeni');esitleniyor=true;location.reload();
+}
+async function esitle(){
+  if(esitleniyor||!uye()||!jeton)return;
+  if(Date.now()>jetonSon){jeton='';return durum('Oturum süresi doldu, yeniden eşitleyin.');}
+  esitleniyor=true;
+  try{
+    let d=await driveOku();const son=localStorage.getItem('drive_iz'),degisti=son!==izim();
+    if(d?.veri&&d.modifiedTime!==localStorage.getItem('drive_surum')){
+      // Drive'da başka cihazdan gelen kayıt var
+      if((son&&!degisti)||confirm('Drive’da farklı kayıtlar var.\nTamam: Drive’daki kayıtları bu cihaza al.\nİptal: bu cihazdakileri Drive’a yaz.'))return uygula(d);
+      if(!confirm('Drive’daki kayıtların üzerine yazılacak. Emin misiniz?'))return durum('Eşitleme iptal edildi.');
+    }else if(d?.veri&&!degisti)return durum('Eşit.');
+    if(!d)d=await (await api(DRIVE,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'altin-atolye.json',parents:['appDataFolder']})})).json();
+    const iz=izim(),{oto,...u}=uye();
+    const c=await (await api(`https://www.googleapis.com/upload/drive/v3/files/${d.id}?uploadType=media&fields=modifiedTime`,{method:'PATCH',body:JSON.stringify({kayit:collectState(),uye:u,komut:komutlar()})})).json();
+    localStorage.setItem('drive_surum',c.modifiedTime);localStorage.setItem('drive_iz',iz);durum('Eşitlendi: '+new Date().toLocaleTimeString('tr-TR'));
+  }catch(_){durum('Eşitlenemedi. İnternetinizi kontrol edin.');showToast('Drive eşitlemesi başarısız.');}
+  finally{esitleniyor=false;}
+}
+window.addEventListener('load',()=>{if(localStorage.getItem('drive_iz')==='yeni')localStorage.setItem('drive_iz',izim());});
+setInterval(esitle,20000);
+</script>
+</body>
+</html>
