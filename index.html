@@ -1836,5 +1836,99 @@ async function esitle(){
 window.addEventListener('load',()=>{if(localStorage.getItem('drive_iz')==='yeni')localStorage.setItem('drive_iz',izim());});
 setInterval(esitle,20000);
 </script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const GOOGLE_CLIENT_ID = '596202411148-qng0a69t4i76n0mjk5mgipelu57brae9.apps.googleusercontent.com';
+const DRIVE_FILE_NAME = 'altin-atolye.json';
+const DRIVE_SCOPE = 'openid email profile https://www.googleapis.com/auth/drive.appdata';
+
+let ngoldTokenClient = null;
+let ngoldAccessToken = null;
+
+function ngoldInitGoogleAuth() {
+  if (!window.google || !GOOGLE_CLIENT_ID) return;
+  ngoldTokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: GOOGLE_CLIENT_ID,
+    scope: DRIVE_SCOPE,
+    callback: async (resp) => {
+      if (resp.error) {
+        console.error('Google auth error:', resp);
+        return;
+      }
+      ngoldAccessToken = resp.access_token;
+      await ngoldSyncFromDrive();
+    }
+  });
+}
+
+function ngoldSignIn() {
+  ngoldInitGoogleAuth();
+  if (!ngoldTokenClient) {
+    alert('Google giris kutuphanesi henuz yuklenmedi, sayfayi yenileyip tekrar dene.');
+    return;
+  }
+  ngoldTokenClient.requestAccessToken({ prompt: 'consent' });
+}
+
+async function ngoldFindBackupFile() {
+  const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&fields=files(id,name,modifiedTime)`,
+    { headers: { Authorization: `Bearer ${ngoldAccessToken}` } }
+  );
+  const data = await res.json();
+  return (data.files && data.files[0]) || null;
+}
+
+async function ngoldSyncFromDrive() {
+  const file = await ngoldFindBackupFile();
+  if (!file) {
+    await ngoldSaveToDrive({ updatedAt: new Date().toISOString(), items: [] });
+    return;
+  }
+  const res = await fetch(
+    `https://www.googleapis.com/drive/v3/files/${file.id}?alt=media`,
+    { headers: { Authorization: `Bearer ${ngoldAccessToken}` } }
+  );
+  const payload = await res.json();
+  localStorage.setItem('ngold_cloud_backup', JSON.stringify(payload));
+  console.log('Drive esitlendi:', payload.updatedAt || file.modifiedTime);
+}
+
+async function ngoldSaveToDrive(payload) {
+  if (!ngoldAccessToken) return;
+  const existing = await ngoldFindBackupFile();
+  const metadata = existing ? { name: DRIVE_FILE_NAME } : { name: DRIVE_FILE_NAME, parents: ['appDataFolder'] };
+  const boundary = 'ngold_boundary_' + Date.now();
+  const body =
+    `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n` +
+    `--${boundary}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(payload)}\r\n--${boundary}--`;
+
+  const url = existing
+    ? `https://www.googleapis.com/upload/drive/v3/files/${existing.id}?uploadType=multipart`
+    : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+  const method = existing ? 'PATCH' : 'POST';
+
+  await fetch(url, {
+    method,
+    headers: {
+      Authorization: `Bearer ${ngoldAccessToken}`,
+      'Content-Type': `multipart/related; boundary=${boundary}`
+    },
+    body
+  });
+}
+
+window.addEventListener('load', () => {
+  const btn = document.createElement('button');
+  btn.textContent = 'Google ile Giris / Esitle';
+  btn.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9999;padding:10px 14px;border-radius:8px;border:0;background:#1a73e8;color:#fff;cursor:pointer;';
+  btn.onclick = ngoldSignIn;
+  document.body.appendChild(btn);
+  ngoldInitGoogleAuth();
+});
+</script>
+</body>
+</html>
 </body>
 </html>
